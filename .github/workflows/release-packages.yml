@@ -131,7 +131,7 @@ jobs:
           cp wayland_icon_fixer.py packaging/wayland-icon-fixer.desktop LICENSE README.md packaging/PKGBUILD "$BUILD_DIR/"
           sed -i "s/^pkgver=.*/pkgver=${VERSION}/" "$BUILD_DIR/PKGBUILD"
           chown -R builder:builder "$BUILD_DIR"
-          su - builder -c "cd '$BUILD_DIR' && makepkg -f --noconfirm"
+          su - builder -c "cd '$BUILD_DIR' && makepkg -fd --noconfirm"
           cp "$BUILD_DIR"/*.pkg.tar.zst dist/
 
       - name: Inspect and lint Arch package
