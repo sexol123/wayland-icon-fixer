@@ -25,6 +25,7 @@ from PyQt6 import QtCore, QtDBus, QtGui, QtWidgets
 LOCAL_APPS_DIR = Path.home() / ".local" / "share" / "applications"
 KWIN_RULES_PATH = Path.home() / ".config" / "kwinrulesrc"
 AUTOSTART_FILE = Path.home() / ".config" / "autostart" / "wayland-icon-fixer.desktop"
+SYSTEMD_SERVICE_FILE = Path.home() / ".config" / "systemd" / "user" / "wayland-icon-fixer.service"
 DBUS_IFACE = "com.local.WaylandIconFixer"
 DBUS_PATH = "/WindowReceiver"
 
@@ -112,6 +113,26 @@ STRINGS = {
         "opt_autostart": "Start in tray on login",
         "tray_msg_steam": "Auto-fixed {count} Steam .desktop file(s).",
         "tray_msg_window": "Auto-fixed icon for \"{caption}\" -> {stem}.",
+        "method_label": "Fix Method:",
+        "mode_symlink": "Create <app_id>.desktop Symlink",
+        "mode_steam_env": "Steam Launch Options (SDL / XWayland)",
+        "match_exact": "Exact title",
+        "match_substring": "Contains substring",
+        "copy_btn": "Copy",
+        "copied_status": "Copied to clipboard: {cmd}",
+        "apply_symlink": "Create Symlink",
+        "status_symlink": "Done: symlink {link} -> {target}",
+        "msg_symlink": "Created symlink:\n{link} -> {target}\n\nRestart the game for KDE to pick it up.",
+        "hint_mode_desktop": "How it works: writes StartupWMClass=<class> into the .desktop file. Best for games with a non-empty class (CS2, Proton).",
+        "hint_mode_kwin": "How it works: creates a rule in ~/.config/kwinrulesrc binding the window title to the .desktop file and reloads KWin immediately. Best when app_id is empty (ETS2).",
+        "hint_mode_symlink": "How it works: creates a <app_id>.desktop symlink pointing to the game's .desktop file. Native Wayland matching without editing the original file.",
+        "hint_mode_steam_env": "How it works: paste this into Steam -> Properties -> Launch Options. Forces SDL2/3 to expose a Wayland app_id or run via XWayland.",
+        "opt_systemd": "Install as systemd --user service",
+        "hint_enable_tray": "Shows an icon in the KDE system tray for quick access.",
+        "hint_minimize_tray": "Hides the window to the tray instead of quitting when closed.",
+        "hint_bg_autofix": "Listens to KWin windowAdded events, reads SteamAppId from /proc, and auto-fixes new Steam .desktop files.",
+        "hint_autostart": "Creates ~/.config/autostart/wayland-icon-fixer.desktop with --tray.",
+        "hint_systemd": "Manages ~/.config/systemd/user/wayland-icon-fixer.service via systemctl --user.",
     },
     "uk": {
         "app_title": "Wayland Icon Fixer — Фікс іконок KDE",
@@ -180,6 +201,26 @@ STRINGS = {
         "opt_autostart": "Запускати в треї при вході",
         "tray_msg_steam": "Автоматично оновлено ярликів Steam: {count}.",
         "tray_msg_window": "Автоматично виправлено іконку для «{caption}» -> {stem}.",
+        "method_label": "Спосіб:",
+        "mode_symlink": "Створити симлінк <app_id>.desktop",
+        "mode_steam_env": "Параметри запуску Steam (SDL / XWayland)",
+        "match_exact": "Точний збіг",
+        "match_substring": "Містить підрядок",
+        "copy_btn": "Копіювати",
+        "copied_status": "Скопійовано: {cmd}",
+        "apply_symlink": "Створити симлінк",
+        "status_symlink": "Готово: симлінк {link} -> {target}",
+        "msg_symlink": "Створено симлінк:\n{link} -> {target}\n\nПерезапусти гру, щоб KDE підхопив іконку.",
+        "hint_mode_desktop": "Як працює: дописує StartupWMClass=<клас> у .desktop-файл. Підходить для більшості ігор із непорожнім класом (CS2, Proton).",
+        "hint_mode_kwin": "Як працює: створює правило в ~/.config/kwinrulesrc за заголовком вікна та миттєво перезавантажує KWin. Ідеально для порожнього app_id (ETS2).",
+        "hint_mode_symlink": "Як працює: створює символічне посилання <app_id>.desktop на ярлик гри. Нативний спосіб Wayland без зміни оригіналу.",
+        "hint_mode_steam_env": "Як працює: встав у Steam -> Властивості -> Параметри запуску. Змушує SDL2/3 передати app_id або запуститися через XWayland.",
+        "opt_systemd": "Встановити як сервіс systemd --user",
+        "hint_enable_tray": "Показує значок у системному треї KDE для швидкого доступу.",
+        "hint_minimize_tray": "Ховає вікно в трей замість виходу при натисканні хрестика.",
+        "hint_bg_autofix": "Слухає подію KWin windowAdded, читає SteamAppId з /proc і автоматично фіксить нові ярлики Steam.",
+        "hint_autostart": "Створює ~/.config/autostart/wayland-icon-fixer.desktop із прапорцем --tray.",
+        "hint_systemd": "Керує ~/.config/systemd/user/wayland-icon-fixer.service через systemctl --user.",
     },
     "ru": {
         "app_title": "Wayland Icon Fixer — Фикс иконок KDE",
@@ -248,6 +289,26 @@ STRINGS = {
         "opt_autostart": "Запускать в трее при входе",
         "tray_msg_steam": "Автоматически обновлено ярлыков Steam: {count}.",
         "tray_msg_window": "Автоматически исправлена иконка для «{caption}» -> {stem}.",
+        "method_label": "Способ:",
+        "mode_symlink": "Создать симлинк <app_id>.desktop",
+        "mode_steam_env": "Параметры запуска Steam (SDL / XWayland)",
+        "match_exact": "Точное совпадение",
+        "match_substring": "Содержит подстроку",
+        "copy_btn": "Копировать",
+        "copied_status": "Скопировано: {cmd}",
+        "apply_symlink": "Создать симлинк",
+        "status_symlink": "Готово: симлинк {link} -> {target}",
+        "msg_symlink": "Создан симлинк:\n{link} -> {target}\n\nПерезапусти игру, чтобы KDE подхватил иконку.",
+        "hint_mode_desktop": "Как работает: дописывает StartupWMClass=<класс> в .desktop-файл. Подходит для большинства игр с непустым классом (CS2, Proton).",
+        "hint_mode_kwin": "Как работает: создаёт правило в ~/.config/kwinrulesrc по заголовку окна и сразу перезагружает KWin. Идеально при пустом app_id (ETS2).",
+        "hint_mode_symlink": "Как работает: создаёт символическую ссылку <app_id>.desktop на ярлык игры. Нативный способ Wayland без правки оригинала.",
+        "hint_mode_steam_env": "Как работает: вставь в Steam -> Свойства -> Параметры запуска. Заставляет SDL2/3 отдать app_id или запуститься через XWayland.",
+        "opt_systemd": "Установить как сервис systemd --user",
+        "hint_enable_tray": "Показывает значок в системном трее KDE для быстрого доступа.",
+        "hint_minimize_tray": "Прячет окно в трей вместо выхода при нажатии на крестик.",
+        "hint_bg_autofix": "Слушает событие KWin windowAdded, читает SteamAppId из /proc и автоматически фиксит новые ярлыки Steam.",
+        "hint_autostart": "Создаёт ~/.config/autostart/wayland-icon-fixer.desktop с флагом --tray.",
+        "hint_systemd": "Управляет ~/.config/systemd/user/wayland-icon-fixer.service через systemctl --user.",
     },
     "de": {
         "app_title": "Wayland Icon Fixer — KDE Plasma",
@@ -316,6 +377,26 @@ STRINGS = {
         "opt_autostart": "Beim Anmelden im Tray starten",
         "tray_msg_steam": "{count} Steam-.desktop-Datei(en) automatisch korrigiert.",
         "tray_msg_window": "Symbol für „{caption}“ automatisch korrigiert -> {stem}.",
+        "method_label": "Methode:",
+        "mode_symlink": "Symlink <app_id>.desktop erstellen",
+        "mode_steam_env": "Steam-Startoptionen (SDL / XWayland)",
+        "match_exact": "Exakter Titel",
+        "match_substring": "Enthält Text",
+        "copy_btn": "Kopieren",
+        "copied_status": "Kopiert: {cmd}",
+        "apply_symlink": "Symlink erstellen",
+        "status_symlink": "Fertig: Symlink {link} -> {target}",
+        "msg_symlink": "Symlink erstellt:\n{link} -> {target}\n\nSpiel neu starten, damit KDE das Symbol lädt.",
+        "hint_mode_desktop": "Funktionsweise: Schreibt StartupWMClass=<Klasse> in die .desktop-Datei. Ideal für Spiele mit vorhandener Klasse (CS2, Proton).",
+        "hint_mode_kwin": "Funktionsweise: Erstellt eine Regel in ~/.config/kwinrulesrc nach Fenstertitel und lädt KWin sofort neu. Ideal bei leerer app_id (ETS2).",
+        "hint_mode_symlink": "Funktionsweise: Erstellt einen <app_id>.desktop-Symlink auf die Spielverknüpfung, ohne das Original zu ändern.",
+        "hint_mode_steam_env": "Funktionsweise: In Steam -> Eigenschaften -> Startoptionen einfügen. Zwingt SDL2/3 zu einer app_id oder XWayland.",
+        "opt_systemd": "Als systemd --user-Dienst installieren",
+        "hint_enable_tray": "Zeigt ein Symbol im KDE-System-Tray für schnellen Zugriff.",
+        "hint_minimize_tray": "Minimiert das Fenster beim Schließen in den Tray statt es zu beenden.",
+        "hint_bg_autofix": "Reagiert auf KWin windowAdded, liest SteamAppId aus /proc und korrigiert neue Steam-.desktop-Dateien.",
+        "hint_autostart": "Erstellt ~/.config/autostart/wayland-icon-fixer.desktop mit --tray.",
+        "hint_systemd": "Verwaltet ~/.config/systemd/user/wayland-icon-fixer.service über systemctl --user.",
     },
     "fr": {
         "app_title": "Wayland Icon Fixer — KDE Plasma",
@@ -384,6 +465,26 @@ STRINGS = {
         "opt_autostart": "Démarrer dans le tray à la connexion",
         "tray_msg_steam": "{count} fichier(s) .desktop Steam corrigé(s) automatiquement.",
         "tray_msg_window": "Icône corrigée automatiquement pour « {caption} » -> {stem}.",
+        "method_label": "Méthode :",
+        "mode_symlink": "Créer un lien symbolique <app_id>.desktop",
+        "mode_steam_env": "Options de lancement Steam (SDL / XWayland)",
+        "match_exact": "Titre exact",
+        "match_substring": "Contient",
+        "copy_btn": "Copier",
+        "copied_status": "Copié : {cmd}",
+        "apply_symlink": "Créer le lien",
+        "status_symlink": "Terminé : lien {link} -> {target}",
+        "msg_symlink": "Lien créé :\n{link} -> {target}\n\nRedémarrez le jeu pour actualiser l'icône.",
+        "hint_mode_desktop": "Fonctionnement : écrit StartupWMClass=<classe> dans le fichier .desktop. Idéal pour CS2 et Proton.",
+        "hint_mode_kwin": "Fonctionnement : crée une règle dans ~/.config/kwinrulesrc par titre et recharge KWin immédiatement. Idéal si app_id est vide (ETS2).",
+        "hint_mode_symlink": "Fonctionnement : crée un lien <app_id>.desktop vers le raccourci du jeu sans modifier l'original.",
+        "hint_mode_steam_env": "Fonctionnement : collez dans Steam -> Propriétés -> Options de lancement pour forcer SDL app_id ou XWayland.",
+        "opt_systemd": "Installer en tant que service systemd --user",
+        "hint_enable_tray": "Affiche une icône dans la zone de notification KDE.",
+        "hint_minimize_tray": "Réduit la fenêtre dans le tray à la fermeture au lieu de quitter.",
+        "hint_bg_autofix": "Écoute windowAdded de KWin, lit SteamAppId dans /proc et corrige les nouveaux fichiers Steam.",
+        "hint_autostart": "Crée ~/.config/autostart/wayland-icon-fixer.desktop avec --tray.",
+        "hint_systemd": "Gère ~/.config/systemd/user/wayland-icon-fixer.service via systemctl --user.",
     },
     "es": {
         "app_title": "Wayland Icon Fixer — KDE Plasma",
@@ -452,6 +553,26 @@ STRINGS = {
         "opt_autostart": "Iniciar en bandeja al iniciar sesión",
         "tray_msg_steam": "Se corrigieron automáticamente {count} archivo(s) .desktop de Steam.",
         "tray_msg_window": "Icono corregido automáticamente para «{caption}» -> {stem}.",
+        "method_label": "Método:",
+        "mode_symlink": "Crear enlace simbólico <app_id>.desktop",
+        "mode_steam_env": "Parámetros de Steam (SDL / XWayland)",
+        "match_exact": "Título exacto",
+        "match_substring": "Contiene texto",
+        "copy_btn": "Copiar",
+        "copied_status": "Copiado: {cmd}",
+        "apply_symlink": "Crear enlace",
+        "status_symlink": "Listo: enlace {link} -> {target}",
+        "msg_symlink": "Enlace creado:\n{link} -> {target}\n\nReinicia el juego para actualizar el icono.",
+        "hint_mode_desktop": "Cómo funciona: escribe StartupWMClass=<clase> en el .desktop. Ideal para CS2 y juegos de Proton.",
+        "hint_mode_kwin": "Cómo funciona: crea una regla en ~/.config/kwinrulesrc por título y recarga KWin al instante. Ideal si app_id está vacío (ETS2).",
+        "hint_mode_symlink": "Cómo funciona: crea un enlace <app_id>.desktop hacia el acceso del juego sin modificar el original.",
+        "hint_mode_steam_env": "Cómo funciona: pégalo en Steam -> Propiedades -> Parámetros de lanzamiento para forzar app_id de SDL o XWayland.",
+        "opt_systemd": "Instalar como servicio systemd --user",
+        "hint_enable_tray": "Muestra un icono en la bandeja del sistema KDE.",
+        "hint_minimize_tray": "Oculta la ventana en la bandeja al cerrar en lugar de salir.",
+        "hint_bg_autofix": "Escucha windowAdded de KWin, lee SteamAppId de /proc y corrige nuevos accesos de Steam.",
+        "hint_autostart": "Crea ~/.config/autostart/wayland-icon-fixer.desktop con --tray.",
+        "hint_systemd": "Gestiona ~/.config/systemd/user/wayland-icon-fixer.service con systemctl --user.",
     },
     "pt": {
         "app_title": "Wayland Icon Fixer — KDE Plasma",
@@ -520,6 +641,26 @@ STRINGS = {
         "opt_autostart": "Iniciar na bandeja ao entrar",
         "tray_msg_steam": "{count} arquivo(s) .desktop do Steam corrigidos automaticamente.",
         "tray_msg_window": "Ícone corrigido automaticamente para «{caption}» -> {stem}.",
+        "method_label": "Método:",
+        "mode_symlink": "Criar link simbólico <app_id>.desktop",
+        "mode_steam_env": "Opções de inicialização Steam (SDL / XWayland)",
+        "match_exact": "Título exato",
+        "match_substring": "Contém texto",
+        "copy_btn": "Copiar",
+        "copied_status": "Copiado: {cmd}",
+        "apply_symlink": "Criar link",
+        "status_symlink": "Concluído: link {link} -> {target}",
+        "msg_symlink": "Link criado:\n{link} -> {target}\n\nReinicie o jogo para o KDE atualizar o ícone.",
+        "hint_mode_desktop": "Como funciona: grava StartupWMClass=<classe> no .desktop. Ideal para CS2 e jogos Proton.",
+        "hint_mode_kwin": "Como funciona: cria uma regra em ~/.config/kwinrulesrc por título e recarrega o KWin na hora. Ideal para app_id vazio (ETS2).",
+        "hint_mode_symlink": "Como funciona: cria um link <app_id>.desktop apontando para o atalho do jogo sem editar o original.",
+        "hint_mode_steam_env": "Como funciona: cole em Steam -> Propriedades -> Opções de inicialização para forçar app_id do SDL ou XWayland.",
+        "opt_systemd": "Instalar como serviço systemd --user",
+        "hint_enable_tray": "Mostra um ícone na bandeja do sistema KDE.",
+        "hint_minimize_tray": "Oculta a janela na bandeja ao fechar em vez de sair.",
+        "hint_bg_autofix": "Ouve windowAdded do KWin, lê SteamAppId de /proc e corrige novos atalhos do Steam.",
+        "hint_autostart": "Cria ~/.config/autostart/wayland-icon-fixer.desktop com --tray.",
+        "hint_systemd": "Gerencia ~/.config/systemd/user/wayland-icon-fixer.service via systemctl --user.",
     },
     "pl": {
         "app_title": "Wayland Icon Fixer — KDE Plasma",
@@ -588,6 +729,26 @@ STRINGS = {
         "opt_autostart": "Uruchamiaj w zasobniku po zalogowaniu",
         "tray_msg_steam": "Automatycznie naprawiono plików .desktop Steam: {count}.",
         "tray_msg_window": "Automatycznie naprawiono ikonę dla „{caption}” -> {stem}.",
+        "method_label": "Metoda:",
+        "mode_symlink": "Utwórz dowiązanie <app_id>.desktop",
+        "mode_steam_env": "Opcje uruchamiania Steam (SDL / XWayland)",
+        "match_exact": "Dokładny tytuł",
+        "match_substring": "Zawiera tekst",
+        "copy_btn": "Kopiuj",
+        "copied_status": "Skopiowano: {cmd}",
+        "apply_symlink": "Utwórz dowiązanie",
+        "status_symlink": "Gotowe: dowiązanie {link} -> {target}",
+        "msg_symlink": "Utworzono dowiązanie:\n{link} -> {target}\n\nUruchom grę ponownie, aby KDE odświeżyło ikonę.",
+        "hint_mode_desktop": "Jak działa: zapisuje StartupWMClass=<klasa> w pliku .desktop. Najlepsze dla CS2 i Proton.",
+        "hint_mode_kwin": "Jak działa: tworzy regułę w ~/.config/kwinrulesrc wg tytułu i od razu przeładowuje KWin. Idealne dla pustego app_id (ETS2).",
+        "hint_mode_symlink": "Jak działa: tworzy dowiązanie <app_id>.desktop do skrótu gry bez edycji oryginału.",
+        "hint_mode_steam_env": "Jak działa: wklej w Steam -> Właściwości -> Opcje uruchamiania, aby wymusić app_id SDL lub XWayland.",
+        "opt_systemd": "Zainstaluj jako usługę systemd --user",
+        "hint_enable_tray": "Pokazuje ikonę w zasobniku systemowym KDE.",
+        "hint_minimize_tray": "Chowa okno do zasobnika przy zamknięciu zamiast zamykać aplikację.",
+        "hint_bg_autofix": "Nasłuchuje windowAdded w KWin, czyta SteamAppId z /proc i naprawia nowe skróty Steam.",
+        "hint_autostart": "Tworzy ~/.config/autostart/wayland-icon-fixer.desktop z --tray.",
+        "hint_systemd": "Zarządza ~/.config/systemd/user/wayland-icon-fixer.service przez systemctl --user.",
     },
     "zh": {
         "app_title": "Wayland Icon Fixer — KDE Plasma",
@@ -656,6 +817,26 @@ STRINGS = {
         "opt_autostart": "登录时在托盘中启动",
         "tray_msg_steam": "已自动修复 {count} 个 Steam .desktop 文件。",
         "tray_msg_window": "已为“{caption}”自动修复图标 -> {stem}。",
+        "method_label": "修复方式:",
+        "mode_symlink": "创建 <app_id>.desktop 符号链接",
+        "mode_steam_env": "Steam 启动选项 (SDL / XWayland)",
+        "match_exact": "精确匹配标题",
+        "match_substring": "包含子字符串",
+        "copy_btn": "复制",
+        "copied_status": "已复制到剪贴板: {cmd}",
+        "apply_symlink": "创建符号链接",
+        "status_symlink": "完成: 符号链接 {link} -> {target}",
+        "msg_symlink": "已创建符号链接:\n{link} -> {target}\n\n请重启游戏以便 KDE 刷新图标。",
+        "hint_mode_desktop": "原理: 将 StartupWMClass=<类> 写入 .desktop 文件。适合大多数具有非空类的游戏 (CS2、Proton)。",
+        "hint_mode_kwin": "原理: 在 ~/.config/kwinrulesrc 中按窗口标题创建规则并立即重载 KWin。适合空 app_id 的游戏 (ETS2)。",
+        "hint_mode_symlink": "原理: 创建指向游戏 .desktop 的 <app_id>.desktop 符号链接，无需修改原文件。",
+        "hint_mode_steam_env": "原理: 粘贴到 Steam -> 属性 -> 启动选项，强制 SDL2/3 暴露 Wayland app_id 或改用 XWayland。",
+        "opt_systemd": "作为 systemd --user 服务安装",
+        "hint_enable_tray": "在 KDE 系统托盘中显示图标以便快速访问。",
+        "hint_minimize_tray": "关闭窗口时最小化到托盘而不是退出。",
+        "hint_bg_autofix": "监听 KWin windowAdded 事件，从 /proc 读取 SteamAppId 并自动修复新 Steam 快捷方式。",
+        "hint_autostart": "创建带 --tray 的 ~/.config/autostart/wayland-icon-fixer.desktop。",
+        "hint_systemd": "通过 systemctl --user 管理 ~/.config/systemd/user/wayland-icon-fixer.service。",
     },
     "ja": {
         "app_title": "Wayland Icon Fixer — KDE Plasma",
@@ -724,6 +905,26 @@ STRINGS = {
         "opt_autostart": "ログイン時にトレイで起動",
         "tray_msg_steam": "{count} 件の Steam .desktop ファイルを自動修正しました。",
         "tray_msg_window": "「{caption}」のアイコンを自動修正しました -> {stem}。",
+        "method_label": "修正方法:",
+        "mode_symlink": "<app_id>.desktop シンボリックリンク作成",
+        "mode_steam_env": "Steam 起動オプション (SDL / XWayland)",
+        "match_exact": "完全一致",
+        "match_substring": "部分一致",
+        "copy_btn": "コピー",
+        "copied_status": "コピーしました: {cmd}",
+        "apply_symlink": "リンクを作成",
+        "status_symlink": "完了: リンク {link} -> {target}",
+        "msg_symlink": "シンボリックリンクを作成しました:\n{link} -> {target}\n\nゲームを再起動すると KDE がアイコンを更新します。",
+        "hint_mode_desktop": "仕組み: .desktop に StartupWMClass=<クラス> を書き込みます。CS2 や Proton ゲームに最適です。",
+        "hint_mode_kwin": "仕組み: ~/.config/kwinrulesrc にタイトル一致ルールを作成し、即座に KWin を再読み込みします (空の app_id 向け)。",
+        "hint_mode_symlink": "仕組み: 元のファイルを編集せず、<app_id>.desktop のシンボリックリンクを作成します。",
+        "hint_mode_steam_env": "仕組み: Steam の起動オプションに貼り付けて、SDL の app_id 指定や XWayland 起動を強制します。",
+        "opt_systemd": "systemd --user サービスとしてインストール",
+        "hint_enable_tray": "KDE システムトレイにアイコンを表示します。",
+        "hint_minimize_tray": "ウィンドウを閉じても終了せずトレイに格納します。",
+        "hint_bg_autofix": "KWin の windowAdded イベントを監視し、/proc から SteamAppId を読み取って自動修正します。",
+        "hint_autostart": "--tray 付きで ~/.config/autostart/wayland-icon-fixer.desktop を作成します。",
+        "hint_systemd": "systemctl --user で ~/.config/systemd/user/wayland-icon-fixer.service を管理します。",
     },
 }
 
@@ -870,6 +1071,7 @@ def add_or_update_kwin_rule(
     window_title: str,
     desktop_stem: str,
     rules_path: Path = KWIN_RULES_PATH,
+    title_match: int = 1,
 ) -> None:
     """Add or update a KWin window rule in ~/.config/kwinrulesrc to force desktopfile by title."""
     rules_path.parent.mkdir(parents=True, exist_ok=True)
@@ -920,7 +1122,7 @@ def add_or_update_kwin_rule(
         f"desktopfile={desktop_stem}\n",
         "desktopfilerule=2\n",
         f"title={window_title}\n",
-        "titlematch=1\n",
+        f"titlematch={title_match}\n",
         "types=1\n",
     ]
 
@@ -983,8 +1185,115 @@ def set_autostart_enabled(enabled: bool, autostart_file: Path = AUTOSTART_FILE) 
         autostart_file.unlink()
 
 
-def find_confident_game_match(entries: list[dict], caption: str, res_class: str) -> dict | None:
+def read_steam_app_id_from_pid(pid: int) -> str:
+    """Read SteamAppId or SteamGameId from /proc/<pid>/environ if accessible."""
+    if not pid or pid <= 0:
+        return ""
+    env_path = Path(f"/proc/{pid}/environ")
+    try:
+        raw = env_path.read_bytes()
+    except OSError:
+        return ""
+    for item in raw.split(b"\x00"):
+        if item.startswith(b"SteamAppId="):
+            val = item.split(b"=", 1)[1].decode("utf-8", errors="ignore").strip()
+            if val.isdigit() and val != "0":
+                return val
+        elif item.startswith(b"SteamGameId="):
+            val = item.split(b"=", 1)[1].decode("utf-8", errors="ignore").strip()
+            if val.isdigit() and val != "0":
+                return val
+    return ""
+
+
+def create_app_id_symlink(
+    target_desktop: Path,
+    app_id: str,
+    apps_dir: Path = LOCAL_APPS_DIR,
+) -> Path:
+    """Create a symlink <app_id>.desktop -> target_desktop in ~/.local/share/applications/."""
+    clean_id = app_id.strip()
+    if clean_id.endswith(".desktop"):
+        clean_id = clean_id[:-8]
+    if not clean_id or "/" in clean_id:
+        raise ValueError(f"Invalid app_id: {app_id}")
+
+    link_path = apps_dir / f"{clean_id}.desktop"
+    if link_path.resolve() == target_desktop.resolve():
+        return link_path
+    if link_path.is_symlink():
+        link_path.unlink()
+    elif link_path.exists():
+        raise FileExistsError(f"{link_path.name} already exists and is not a symlink.")
+    link_path.symlink_to(target_desktop)
+    return link_path
+
+
+def is_systemd_service_enabled(service_file: Path = SYSTEMD_SERVICE_FILE) -> bool:
+    return service_file.is_file()
+
+
+def set_systemd_service_enabled(
+    enabled: bool,
+    service_file: Path = SYSTEMD_SERVICE_FILE,
+) -> None:
+    """Create/enable or disable/remove ~/.config/systemd/user/wayland-icon-fixer.service."""
+    if enabled:
+        service_file.parent.mkdir(parents=True, exist_ok=True)
+        script_path = Path(__file__).resolve()
+        service_file.write_text(
+            "[Unit]\n"
+            "Description=Wayland Icon Fixer for KDE Plasma\n"
+            "After=graphical-session.target\n\n"
+            "[Service]\n"
+            "Type=simple\n"
+            f"ExecStart=/usr/bin/python3 \"{script_path}\" --tray\n"
+            "Restart=on-failure\n"
+            "RestartSec=5\n\n"
+            "[Install]\n"
+            "WantedBy=graphical-session.target\n",
+            encoding="utf-8",
+        )
+        if shutil.which("systemctl"):
+            subprocess.run(
+                ["systemctl", "--user", "daemon-reload"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            subprocess.run(
+                ["systemctl", "--user", "enable", "--now", service_file.name],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+    else:
+        if shutil.which("systemctl"):
+            subprocess.run(
+                ["systemctl", "--user", "disable", "--now", service_file.name],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        if service_file.exists():
+            service_file.unlink()
+        if shutil.which("systemctl"):
+            subprocess.run(
+                ["systemctl", "--user", "daemon-reload"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+
+
+def find_confident_game_match(
+    entries: list[dict],
+    caption: str,
+    res_class: str,
+    steam_app_id: str = "",
+) -> dict | None:
     """Return a high-confidence game .desktop entry match for background auto-fix."""
+    if steam_app_id:
+        for entry in entries:
+            if entry["steam_app_id"] == steam_app_id:
+                return entry
+
     cap_lower = caption.strip().lower()
     rc_lower = res_class.strip().lower()
     if not cap_lower and not rc_lower:
@@ -1014,9 +1323,10 @@ def find_confident_game_match(entries: list[dict], caption: str, res_class: str)
 
 
 class WindowReceiver(QtCore.QObject):
-    """DBus receiver for KWin scripting window list."""
+    """DBus receiver for KWin scripting window list and windowAdded events."""
 
     windows_received = QtCore.pyqtSignal(list)
+    window_added = QtCore.pyqtSignal(str)
 
     @QtCore.pyqtSlot(str)
     def receiveWindows(self, payload: str) -> None:
@@ -1026,6 +1336,10 @@ class WindowReceiver(QtCore.QObject):
                 self.windows_received.emit(data)
         except json.JSONDecodeError:
             pass
+
+    @QtCore.pyqtSlot(str)
+    def onWindowAdded(self, payload: str) -> None:
+        self.window_added.emit(payload)
 
 
 class MainWindow(QtWidgets.QMainWindow):
@@ -1044,6 +1358,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.dbus_service_name = f"com.local.WaylandIconFixer.p{os.getpid()}"
         self.receiver = WindowReceiver()
         self.receiver.windows_received.connect(self._on_windows_list_received)
+        self.receiver.window_added.connect(self._on_kwin_window_added)
         self.bus.registerService(self.dbus_service_name)
         self.bus.registerObject(
             DBUS_PATH,
@@ -1057,6 +1372,8 @@ class MainWindow(QtWidgets.QMainWindow):
         self._silent_scan_pending = False
         self._auto_fixed_windows: set[tuple[str, str]] = set()
         self._force_quit = False
+        self._event_script_name = f"wayland_icon_fixer_watch_{os.getpid()}"
+        self._event_script_loaded = False
 
         self._build_ui()
         self._setup_tray()
@@ -1133,15 +1450,50 @@ class MainWindow(QtWidgets.QMainWindow):
         self.win_info_label.setStyleSheet("color: palette(placeholderText);")
         step1_layout.addWidget(self.win_info_label)
 
-        mode_row = QtWidgets.QHBoxLayout()
-        self.mode_desktop_rb = QtWidgets.QRadioButton()
-        self.mode_kwin_rb = QtWidgets.QRadioButton()
-        self.mode_desktop_rb.setChecked(True)
-        self.mode_desktop_rb.toggled.connect(self._update_apply_state)
-        self.mode_kwin_rb.toggled.connect(self._update_apply_state)
-        mode_row.addWidget(self.mode_desktop_rb)
-        mode_row.addWidget(self.mode_kwin_rb)
-        step1_layout.addLayout(mode_row)
+        # Method selector + context options + dynamic hint
+        method_row = QtWidgets.QHBoxLayout()
+        self.method_label = QtWidgets.QLabel()
+        self.method_combo = QtWidgets.QComboBox()
+        self.method_combo.addItem("", "desktop")
+        self.method_combo.addItem("", "kwin")
+        self.method_combo.addItem("", "symlink")
+        self.method_combo.addItem("", "steam_env")
+        self.method_combo.currentIndexChanged.connect(self._on_method_changed)
+
+        self.kwin_match_combo = QtWidgets.QComboBox()
+        self.kwin_match_combo.addItem("", 1)
+        self.kwin_match_combo.addItem("", 2)
+
+        self.steam_env_combo = QtWidgets.QComboBox()
+        self.steam_env_combo.addItem("SDL_VIDEO_WAYLAND_WMCLASS", "sdl_wayland")
+        self.steam_env_combo.addItem("SDL_VIDEODRIVER=x11", "sdl_x11")
+        self.steam_env_combo.currentIndexChanged.connect(self._update_steam_env_preview)
+
+        method_row.addWidget(self.method_label)
+        method_row.addWidget(self.method_combo, 1)
+        method_row.addWidget(self.kwin_match_combo)
+        method_row.addWidget(self.steam_env_combo)
+        step1_layout.addLayout(method_row)
+
+        # Steam launch options preview row (shown only in steam_env mode)
+        self.steam_env_row_widget = QtWidgets.QWidget()
+        steam_env_row = QtWidgets.QHBoxLayout(self.steam_env_row_widget)
+        steam_env_row.setContentsMargins(0, 0, 0, 0)
+        self.steam_env_preview = QtWidgets.QLineEdit()
+        self.steam_env_preview.setReadOnly(True)
+        self.steam_env_copy_btn = QtWidgets.QPushButton()
+        self.steam_env_copy_btn.clicked.connect(self._copy_steam_env)
+        steam_env_row.addWidget(self.steam_env_preview, 1)
+        steam_env_row.addWidget(self.steam_env_copy_btn)
+        step1_layout.addWidget(self.steam_env_row_widget)
+
+        self.method_hint_label = QtWidgets.QLabel()
+        self.method_hint_label.setWordWrap(True)
+        self.method_hint_label.setStyleSheet(
+            "padding: 6px 8px; border-radius: 4px; "
+            "background-color: palette(alternateBase); color: palette(text);"
+        )
+        step1_layout.addWidget(self.method_hint_label)
 
         layout.addWidget(self.step1_group)
 
@@ -1167,7 +1519,7 @@ class MainWindow(QtWidgets.QMainWindow):
 
         self.desktop_list = QtWidgets.QListWidget()
         self.desktop_list.setIconSize(QtCore.QSize(24, 24))
-        self.desktop_list.currentItemChanged.connect(self._update_apply_state)
+        self.desktop_list.currentItemChanged.connect(self._on_desktop_selection_changed)
         step2_layout.addWidget(self.desktop_list)
 
         layout.addWidget(self.step2_group, 1)
@@ -1233,10 +1585,80 @@ class MainWindow(QtWidgets.QMainWindow):
         self.fs_watcher.directoryChanged.connect(self._on_apps_dir_changed)
 
         self.bg_timer = QtCore.QTimer(self)
-        self.bg_timer.setInterval(10_000)
+        self.bg_timer.setInterval(30_000)
         self.bg_timer.timeout.connect(self._on_bg_timer)
         if self.bg_autofix:
             self.bg_timer.start()
+            self._start_kwin_event_watcher()
+
+    def _start_kwin_event_watcher(self) -> None:
+        if self._event_script_loaded:
+            return
+        scripting = QtDBus.QDBusInterface(
+            "org.kde.KWin", "/Scripting", "org.kde.kwin.Scripting", self.bus
+        )
+        if not scripting.isValid():
+            return
+
+        js_code = f"""
+function handleWin(w) {{
+    if (!w || !w.normalWindow) return;
+    var data = {{
+        caption: String(w.caption || ""),
+        resourceClass: String(w.resourceClass || ""),
+        desktopFileName: String(w.desktopFileName || ""),
+        pid: Number(w.pid || 0)
+    }};
+    callDBus("{self.dbus_service_name}", "{DBUS_PATH}", "{DBUS_IFACE}", "onWindowAdded", JSON.stringify(data));
+}}
+if (workspace.windowAdded) {{
+    workspace.windowAdded.connect(handleWin);
+}} else if (workspace.clientAdded) {{
+    workspace.clientAdded.connect(handleWin);
+}}
+"""
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as tmp:
+            tmp.write(js_code)
+            tmp_path = tmp.name
+
+        try:
+            load_reply = scripting.call("loadScript", tmp_path, self._event_script_name)
+            if load_reply.type() == QtDBus.QDBusMessage.MessageType.ErrorMessage:
+                return
+            script_id = load_reply.arguments()[0]
+            for path in (f"/Scripting/Script{script_id}", f"/{script_id}"):
+                script_obj = QtDBus.QDBusInterface(
+                    "org.kde.KWin", path, "org.kde.kwin.Script", self.bus
+                )
+                if script_obj.isValid():
+                    script_obj.call("run")
+                    self._event_script_loaded = True
+                    break
+        finally:
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
+
+    def _stop_kwin_event_watcher(self) -> None:
+        if not self._event_script_loaded:
+            return
+        scripting = QtDBus.QDBusInterface(
+            "org.kde.KWin", "/Scripting", "org.kde.kwin.Scripting", self.bus
+        )
+        if scripting.isValid():
+            scripting.call("unloadScript", self._event_script_name)
+        self._event_script_loaded = False
+
+    def _on_kwin_window_added(self, payload: str) -> None:
+        if not self.bg_autofix:
+            return
+        try:
+            win_data = json.loads(payload)
+        except json.JSONDecodeError:
+            return
+        if isinstance(win_data, dict):
+            QtCore.QTimer.singleShot(800, lambda: self._process_windows_in_background([win_data]))
 
     def _on_tray_activated(self, reason: QtWidgets.QSystemTrayIcon.ActivationReason) -> None:
         if reason in (
@@ -1255,6 +1677,7 @@ class MainWindow(QtWidgets.QMainWindow):
 
     def _quit_app(self) -> None:
         self._force_quit = True
+        self._stop_kwin_event_watcher()
         self.tray_icon.hide()
         QtWidgets.QApplication.quit()
 
@@ -1277,34 +1700,46 @@ class MainWindow(QtWidgets.QMainWindow):
             self.tray_bg_act.setChecked(enabled)
         if enabled:
             self.bg_timer.start()
+            self._start_kwin_event_watcher()
         else:
             self.bg_timer.stop()
+            self._stop_kwin_event_watcher()
 
     def _open_settings_dialog(self) -> None:
         dialog = QtWidgets.QDialog(self)
         dialog.setWindowTitle(self._t("settings_title"))
-        dialog.setMinimumWidth(420)
+        dialog.setMinimumWidth(460)
         vbox = QtWidgets.QVBoxLayout(dialog)
-        vbox.setSpacing(10)
+        vbox.setSpacing(8)
+
+        def add_option(cb: QtWidgets.QCheckBox, hint: str) -> None:
+            vbox.addWidget(cb)
+            lbl = QtWidgets.QLabel(hint)
+            lbl.setWordWrap(True)
+            lbl.setStyleSheet("color: palette(placeholderText); margin-left: 22px; margin-bottom: 4px;")
+            vbox.addWidget(lbl)
 
         enable_tray_cb = QtWidgets.QCheckBox(self._t("opt_enable_tray"))
         enable_tray_cb.setChecked(self.enable_tray)
+        add_option(enable_tray_cb, self._t("hint_enable_tray"))
 
         minimize_cb = QtWidgets.QCheckBox(self._t("opt_minimize_tray"))
         minimize_cb.setChecked(self.minimize_to_tray)
         minimize_cb.setEnabled(enable_tray_cb.isChecked())
         enable_tray_cb.toggled.connect(minimize_cb.setEnabled)
+        add_option(minimize_cb, self._t("hint_minimize_tray"))
 
         bg_cb = QtWidgets.QCheckBox(self._t("opt_bg_autofix"))
         bg_cb.setChecked(self.bg_autofix)
+        add_option(bg_cb, self._t("hint_bg_autofix"))
 
         autostart_cb = QtWidgets.QCheckBox(self._t("opt_autostart"))
         autostart_cb.setChecked(is_autostart_enabled())
+        add_option(autostart_cb, self._t("hint_autostart"))
 
-        vbox.addWidget(enable_tray_cb)
-        vbox.addWidget(minimize_cb)
-        vbox.addWidget(bg_cb)
-        vbox.addWidget(autostart_cb)
+        systemd_cb = QtWidgets.QCheckBox(self._t("opt_systemd"))
+        systemd_cb.setChecked(is_systemd_service_enabled())
+        add_option(systemd_cb, self._t("hint_systemd"))
 
         btns = QtWidgets.QDialogButtonBox(
             QtWidgets.QDialogButtonBox.StandardButton.Ok
@@ -1326,6 +1761,7 @@ class MainWindow(QtWidgets.QMainWindow):
 
         try:
             set_autostart_enabled(autostart_cb.isChecked())
+            set_systemd_service_enabled(systemd_cb.isChecked())
         except OSError as exc:
             QtWidgets.QMessageBox.critical(self, self._t("write_err_title"), str(exc))
 
@@ -1375,8 +1811,14 @@ class MainWindow(QtWidgets.QMainWindow):
         self.wm_class_edit.setPlaceholderText(self._t("wmclass_ph"))
         if not self.caption_edit.text().strip() and not self.wm_class_edit.text().strip():
             self.win_info_label.setText(self._t("win_hint"))
-        self.mode_desktop_rb.setText(self._t("mode_desktop"))
-        self.mode_kwin_rb.setText(self._t("mode_kwin"))
+        self.method_label.setText(self._t("method_label"))
+        self.method_combo.setItemText(0, self._t("mode_desktop"))
+        self.method_combo.setItemText(1, self._t("mode_kwin"))
+        self.method_combo.setItemText(2, self._t("mode_symlink"))
+        self.method_combo.setItemText(3, self._t("mode_steam_env"))
+        self.kwin_match_combo.setItemText(0, self._t("match_exact"))
+        self.kwin_match_combo.setItemText(1, self._t("match_substring"))
+        self.steam_env_copy_btn.setText(self._t("copy_btn"))
         self.step2_group.setTitle(self._t("step2_title"))
         self.search_edit.setPlaceholderText(self._t("search_ph"))
         self.games_only_cb.setText(self._t("games_only"))
@@ -1387,7 +1829,39 @@ class MainWindow(QtWidgets.QMainWindow):
             self.tray_bg_act.setText(self._t("tray_bg_autofix"))
             self.tray_run_act.setText(self._t("tray_run_now"))
             self.tray_quit_act.setText(self._t("tray_quit"))
+        self._on_method_changed()
+
+    def _on_method_changed(self) -> None:
+        mode = self.method_combo.currentData()
+        self.kwin_match_combo.setVisible(mode == "kwin")
+        self.steam_env_combo.setVisible(mode == "steam_env")
+        self.steam_env_row_widget.setVisible(mode == "steam_env")
+        self.apply_btn.setVisible(mode != "steam_env")
+        self.method_hint_label.setText(self._t(f"hint_mode_{mode}"))
+        self._update_steam_env_preview()
         self._update_apply_state()
+
+    def _on_desktop_selection_changed(self) -> None:
+        self._update_steam_env_preview()
+        self._update_apply_state()
+
+    def _update_steam_env_preview(self) -> None:
+        if self.method_combo.currentData() != "steam_env":
+            return
+        env_type = self.steam_env_combo.currentData()
+        if env_type == "sdl_x11":
+            self.steam_env_preview.setText("SDL_VIDEODRIVER=x11 %command%")
+        else:
+            item = self.desktop_list.currentItem()
+            stem = item.data(QtCore.Qt.ItemDataRole.UserRole)["stem"] if item else "my_game"
+            safe_stem = stem.replace(" ", "_")
+            self.steam_env_preview.setText(f"SDL_VIDEO_WAYLAND_WMCLASS={safe_stem} %command%")
+
+    def _copy_steam_env(self) -> None:
+        text = self.steam_env_preview.text()
+        if text:
+            QtWidgets.QApplication.clipboard().setText(text)
+            self.status_label.setText(self._t("copied_status", cmd=text))
 
     def _run_batch_steam_fix(self) -> None:
         try:
@@ -1436,8 +1910,9 @@ class MainWindow(QtWidgets.QMainWindow):
         res_class = str(args.get("resourceClass", "") or "")
         caption = str(args.get("caption", "") or "")
         desktop_file = str(args.get("desktopFile", "") or "")
+        pid = int(args.get("pid", 0) or 0)
 
-        self._apply_detected_window(caption, res_class, desktop_file)
+        self._apply_detected_window(caption, res_class, desktop_file, pid)
 
     def _fetch_open_windows(self, silent: bool = False) -> None:
         scripting = QtDBus.QDBusInterface(
@@ -1463,7 +1938,8 @@ for (var i = 0; i < list.length; i++) {{
         caption: String(w.caption || ""),
         resourceClass: String(w.resourceClass || ""),
         resourceName: String(w.resourceName || ""),
-        desktopFileName: String(w.desktopFileName || "")
+        desktopFileName: String(w.desktopFileName || ""),
+        pid: Number(w.pid || 0)
     }});
 }}
 callDBus("{self.dbus_service_name}", "{DBUS_PATH}", "{DBUS_IFACE}", "receiveWindows", JSON.stringify(wins));
@@ -1539,6 +2015,7 @@ callDBus("{self.dbus_service_name}", "{DBUS_PATH}", "{DBUS_IFACE}", "receiveWind
                 w.get("caption", ""),
                 w.get("resourceClass", ""),
                 w.get("desktopFileName", ""),
+                int(w.get("pid", 0) or 0),
             )
 
     def _process_windows_in_background(self, windows: list) -> None:
@@ -1552,11 +2029,15 @@ callDBus("{self.dbus_service_name}", "{DBUS_PATH}", "{DBUS_IFACE}", "receiveWind
 
             caption = str(w.get("caption", "") or "").strip()
             res_class = str(w.get("resourceClass", "") or "").strip()
+            pid = int(w.get("pid", 0) or 0)
             key = (caption, res_class)
             if key in self._auto_fixed_windows:
                 continue
 
-            match = find_confident_game_match(self._desktop_entries, caption, res_class)
+            steam_app_id = read_steam_app_id_from_pid(pid)
+            match = find_confident_game_match(
+                self._desktop_entries, caption, res_class, steam_app_id=steam_app_id
+            )
             if not match:
                 continue
 
@@ -1590,22 +2071,27 @@ callDBus("{self.dbus_service_name}", "{DBUS_PATH}", "{DBUS_IFACE}", "receiveWind
             if kwin_iface.isValid():
                 kwin_iface.call("reconfigure")
 
-    def _apply_detected_window(self, caption: str, res_class: str, desktop_file: str) -> None:
+    def _apply_detected_window(
+        self, caption: str, res_class: str, desktop_file: str, pid: int = 0
+    ) -> None:
         self.caption_edit.setText(caption)
         self.wm_class_edit.setText(res_class)
+        steam_app_id = read_steam_app_id_from_pid(pid)
 
         if res_class:
-            self.mode_desktop_rb.setChecked(True)
+            self.method_combo.setCurrentIndex(0)  # desktop
             info = self._t("win_info_class", caption=caption, rc=res_class)
         else:
-            self.mode_kwin_rb.setChecked(True)
+            self.method_combo.setCurrentIndex(1)  # kwin
             info = self._t("win_info_empty", caption=caption)
 
+        if steam_app_id:
+            info += f" | SteamAppId: {steam_app_id}"
         if desktop_file:
             info += self._t("win_info_df", df=desktop_file)
 
         self.win_info_label.setText(info)
-        self._auto_select_desktop_match(caption, res_class)
+        self._auto_select_desktop_match(caption, res_class, steam_app_id)
         self._update_apply_state()
 
     def _load_desktop_files(self) -> None:
@@ -1644,7 +2130,16 @@ callDBus("{self.dbus_service_name}", "{DBUS_PATH}", "{DBUS_IFACE}", "receiveWind
 
         self._update_apply_state()
 
-    def _auto_select_desktop_match(self, caption: str, res_class: str) -> None:
+    def _auto_select_desktop_match(
+        self, caption: str, res_class: str, steam_app_id: str = ""
+    ) -> None:
+        if steam_app_id:
+            for row in range(self.desktop_list.count()):
+                entry = self.desktop_list.item(row).data(QtCore.Qt.ItemDataRole.UserRole)
+                if entry["steam_app_id"] == steam_app_id:
+                    self.desktop_list.setCurrentRow(row)
+                    return
+
         if not caption and not res_class:
             return
 
@@ -1668,9 +2163,13 @@ callDBus("{self.dbus_service_name}", "{DBUS_PATH}", "{DBUS_IFACE}", "receiveWind
 
     def _update_apply_state(self) -> None:
         has_item = self.desktop_list.currentItem() is not None
-        if self.mode_kwin_rb.isChecked():
+        mode = self.method_combo.currentData()
+        if mode == "kwin":
             has_target = bool(self.caption_edit.text().strip())
             self.apply_btn.setText(self._t("apply_kwin"))
+        elif mode == "symlink":
+            has_target = bool(self.wm_class_edit.text().strip())
+            self.apply_btn.setText(self._t("apply_symlink"))
         else:
             has_target = bool(self.wm_class_edit.text().strip())
             self.apply_btn.setText(self._t("apply_desktop"))
@@ -1683,13 +2182,15 @@ callDBus("{self.dbus_service_name}", "{DBUS_PATH}", "{DBUS_IFACE}", "receiveWind
 
         entry = item.data(QtCore.Qt.ItemDataRole.UserRole)
         path: Path = entry["path"]
+        mode = self.method_combo.currentData()
 
-        if self.mode_kwin_rb.isChecked():
+        if mode == "kwin":
             title = self.caption_edit.text().strip()
             if not title:
                 return
+            title_match = int(self.kwin_match_combo.currentData() or 1)
             try:
-                add_or_update_kwin_rule(title, entry["stem"])
+                add_or_update_kwin_rule(title, entry["stem"], title_match=title_match)
             except Exception as exc:
                 QtWidgets.QMessageBox.critical(self, self._t("write_err_title"), str(exc))
                 return
@@ -1708,6 +2209,21 @@ callDBus("{self.dbus_service_name}", "{DBUS_PATH}", "{DBUS_IFACE}", "receiveWind
 
         wm_class = self.wm_class_edit.text().strip()
         if not wm_class:
+            return
+
+        if mode == "symlink":
+            try:
+                link_path = create_app_id_symlink(path, wm_class)
+            except Exception as exc:
+                QtWidgets.QMessageBox.critical(self, self._t("write_err_title"), str(exc))
+                return
+            refresh_kde_cache()
+            self.status_label.setText(self._t("status_symlink", link=link_path.name, target=path.name))
+            QtWidgets.QMessageBox.information(
+                self,
+                self._t("done_title"),
+                self._t("msg_symlink", link=link_path, target=path.name),
+            )
             return
 
         try:

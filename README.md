@@ -12,11 +12,14 @@ On KDE Plasma Wayland, games often show the generic Wayland/XWayland icon on the
 
 - **Pick Window by Click (Crosshair)** via `org.kde.KWin /KWin queryWindowInfo`.
 - **Choose from Open Windows** via KWin Scripting (`org.kde.KWin /Scripting`), useful for fullscreen games.
-- **Automatic Mode Selection:**
-  - Writes `StartupWMClass` to the selected `.desktop` file when `resourceClass` is present.
-  - Automatically switches to creating a **KWin Window Rule** (`~/.config/kwinrulesrc` + `KWin.reconfigure()`) when `resourceClass` is empty, updating the panel icon immediately.
+- **Reads `SteamAppId` from `/proc/<pid>/environ`** for 100% accurate matching even when `app_id` is empty or the window title differs.
+- **4 Fix Methods (with built-in explanations in the UI):**
+  1. Write `StartupWMClass` to the `.desktop` file.
+  2. Create a **KWin Window Rule** (`~/.config/kwinrulesrc` + `KWin.reconfigure()`) with **Exact** or **Substring** title matching.
+  3. Create an `<app_id>.desktop` **Symlink** without modifying the original `.desktop` file.
+  4. **Steam Launch Options Generator** (`SDL_VIDEO_WAYLAND_WMCLASS` / `SDL_VIDEODRIVER=x11`) with one-click copy.
 - **Batch Steam Auto-fix:** Scans `~/.local/share/applications/*.desktop` and adds `StartupWMClass=steam_app_<ID>` to all Steam shortcuts missing it.
-- **System Tray & Background Auto-fix:** Minimize to tray (`--tray` CLI flag supported), autostart on login option, watches `~/.local/share/applications/` for new Steam shortcuts, and periodically scans unmatched running game windows to fix them automatically.
+- **Optional System Tray, Autostart, `systemd --user` Service & Event-driven Background Auto-fix:** Configurable in **Settings** (`windowAdded` KWin hook + directory watcher + `--tray` CLI flag).
 - **Multilingual UI (10 languages):** English, Українська, Русский, Deutsch, Français, Español, Português, Polski, 简体中文, 日本語 (auto-detected from system locale, switchable in the UI).
 
 ## Requirements
