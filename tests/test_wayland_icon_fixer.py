@@ -15,7 +15,6 @@ from PyQt6 import QtWidgets  # noqa: E402
 
 import wayland_icon_fixer as wif  # noqa: E402
 
-
 PLACEHOLDER_RE = re.compile(r"\{([a-zA-Z0-9_]+)\}")
 
 

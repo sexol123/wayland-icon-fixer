@@ -8,6 +8,7 @@ Fixes generic Wayland / XWayland taskbar icons in KDE Plasma by:
 4. Batch-fixing Steam Proton .desktop files (StartupWMClass=steam_app_<ID>).
 """
 
+import contextlib
 import json
 import os
 import re
@@ -1056,15 +1057,13 @@ def refresh_kde_cache(apps_dir: Path = LOCAL_APPS_DIR) -> None:
     """Refresh KDE desktop database / sycoca cache if tools are available."""
     for cmd in (["update-desktop-database", str(apps_dir)], ["kbuildsycoca6"], ["kbuildsycoca5"]):
         if shutil.which(cmd[0]):
-            try:
+            with contextlib.suppress(OSError):
                 subprocess.Popen(
                     cmd,
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,
                     start_new_session=True,
                 )
-            except OSError:
-                pass
 
 
 def add_or_update_kwin_rule(
@@ -1195,11 +1194,7 @@ def read_steam_app_id_from_pid(pid: int) -> str:
     except OSError:
         return ""
     for item in raw.split(b"\x00"):
-        if item.startswith(b"SteamAppId="):
-            val = item.split(b"=", 1)[1].decode("utf-8", errors="ignore").strip()
-            if val.isdigit() and val != "0":
-                return val
-        elif item.startswith(b"SteamGameId="):
+        if item.startswith(b"SteamAppId=") or item.startswith(b"SteamGameId="):
             val = item.split(b"=", 1)[1].decode("utf-8", errors="ignore").strip()
             if val.isdigit() and val != "0":
                 return val
@@ -1635,10 +1630,8 @@ if (workspace.windowAdded) {{
                     self._event_script_loaded = True
                     break
         finally:
-            try:
+            with contextlib.suppress(OSError):
                 os.unlink(tmp_path)
-            except OSError:
-                pass
 
     def _stop_kwin_event_watcher(self) -> None:
         if not self._event_script_loaded:
@@ -1966,10 +1959,8 @@ callDBus("{self.dbus_service_name}", "{DBUS_PATH}", "{DBUS_IFACE}", "receiveWind
 
             scripting.call("unloadScript", script_name)
         finally:
-            try:
+            with contextlib.suppress(OSError):
                 os.unlink(tmp_path)
-            except OSError:
-                pass
 
     def _on_windows_list_received(self, windows: list) -> None:
         if self._silent_scan_pending:
