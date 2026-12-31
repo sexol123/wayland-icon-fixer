@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Wayland Icon Fixer
+Comment=Fix generic Wayland and XWayland icons in KDE Plasma
+Exec=/usr/bin/wayland-icon-fixer
+Icon=preferences-desktop-icons
+Terminal=false
+Type=Application
+Categories=Utility;KDE;Qt;
+StartupWMClass=wayland-icon-fixer

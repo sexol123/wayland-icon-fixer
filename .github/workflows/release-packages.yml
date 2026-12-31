@@ -1,0 +1,113 @@
+name: Build DEB and RPM Packages
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Package version (e.g. 1.0.0)"
+        required: false
+        default: "1.0.0"
+
+jobs:
+  resolve-version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+    steps:
+      - id: ver
+        run: |
+          if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=${{ github.event.inputs.version || '1.0.0' }}" >> "$GITHUB_OUTPUT"
+          fi
+
+  build-deb:
+    needs: resolve-version
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dpkg tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends dpkg desktop-file-utils
+
+      - name: Build .deb package
+        run: |
+          chmod +x packaging/build-deb.sh
+          ./packaging/build-deb.sh "${{ needs.resolve-version.outputs.version }}"
+
+      - name: Inspect .deb package
+        run: |
+          dpkg-deb --info dist/*.deb
+          dpkg-deb --contents dist/*.deb
+
+      - name: Upload .deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wayland-icon-fixer-deb
+          path: dist/*.deb
+
+  build-rpm:
+    needs: resolve-version
+    runs-on: ubuntu-latest
+    container: fedora:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install RPM build tools
+        run: dnf install -y rpm-build rpmlint desktop-file-utils
+
+      - name: Build .rpm package
+        run: |
+          VERSION="${{ needs.resolve-version.outputs.version }}"
+          mkdir -p ~/rpmbuild/{BUILD,RPMS,SOURCES,SPECS,SRPMS} dist
+          cp wayland_icon_fixer.py packaging/wayland-icon-fixer.desktop LICENSE README.md ~/rpmbuild/SOURCES/
+          cp packaging/wayland-icon-fixer.spec ~/rpmbuild/SPECS/
+          rpmbuild -bb ~/rpmbuild/SPECS/wayland-icon-fixer.spec \
+            --define "version_override $VERSION" \
+            --define "_builddir $PWD"
+          cp ~/rpmbuild/RPMS/noarch/*.rpm dist/
+
+      - name: Inspect .rpm package
+        run: |
+          rpm -qip dist/*.rpm
+          rpm -qlp dist/*.rpm
+          rpmlint dist/*.rpm || true
+
+      - name: Upload .rpm artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wayland-icon-fixer-rpm
+          path: dist/*.rpm
+
+  release:
+    needs: [build-deb, build-rpm]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download .deb artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: wayland-icon-fixer-deb
+          path: release-assets
+
+      - name: Download .rpm artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: wayland-icon-fixer-rpm
+          path: release-assets
+
+      - name: Create GitHub Release
+        uses: softprops/action-github-release@v2
+        with:
+          files: release-assets/*
+          generate_release_notes: true
