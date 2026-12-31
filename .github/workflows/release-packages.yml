@@ -86,12 +86,19 @@ jobs:
           fi
           echo "$RPM_GPG_PRIVATE_KEY" | gpg --batch --import
           KEY_ID="$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr:/ {print $10; exit}')"
+          PASS_OPT=""
+          if [ -n "${RPM_GPG_PASSPHRASE:-}" ]; then
+            printf '%s' "$RPM_GPG_PASSPHRASE" > /tmp/rpm_gpg_pass
+            chmod 600 /tmp/rpm_gpg_pass
+            PASS_OPT="--passphrase-file /tmp/rpm_gpg_pass"
+          fi
           cat > ~/.rpmmacros <<EOF
           %_signature gpg
           %_gpg_name $KEY_ID
-          %__gpg_sign_cmd %{__gpg} gpg --batch --no-verbose --no-armor --pinentry-mode loopback --passphrase "${RPM_GPG_PASSPHRASE:-}" -u "%{_gpg_name}" -sbo %{__signature_filename} %{__plaintext_filename}
+          %__gpg_sign_cmd %{__gpg} --batch --no-verbose --no-armor --pinentry-mode loopback $PASS_OPT -u "%{_gpg_name}" -sbo %{__signature_filename} %{__plaintext_filename}
           EOF
           rpmsign --addsign dist/*.rpm
+          rm -f /tmp/rpm_gpg_pass
           gpg --armor --export "$KEY_ID" > dist/RPM-GPG-KEY-wayland-icon-fixer
           rpm --import dist/RPM-GPG-KEY-wayland-icon-fixer
           rpm -K dist/*.rpm
