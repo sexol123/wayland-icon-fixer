@@ -200,8 +200,12 @@ jobs:
               --detach-sign --armor "$f"
           done
 
-      - name: Create GitHub Release
-        uses: softprops/action-github-release@v2
-        with:
-          files: release-assets/*
-          generate_release_notes: true
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" release-assets/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" release-assets/* --generate-notes
+          fi
