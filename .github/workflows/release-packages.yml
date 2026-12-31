@@ -87,8 +87,43 @@ jobs:
           name: wayland-icon-fixer-rpm
           path: dist/*.rpm
 
+  build-arch:
+    needs: resolve-version
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Arch build tools
+        run: |
+          pacman -Syu --noconfirm --needed base-devel namcap desktop-file-utils
+
+      - name: Build .pkg.tar.zst package
+        run: |
+          VERSION="${{ needs.resolve-version.outputs.version }}"
+          useradd -m builder
+          BUILD_DIR="/home/builder/pkg"
+          mkdir -p "$BUILD_DIR" dist
+          cp wayland_icon_fixer.py packaging/wayland-icon-fixer.desktop LICENSE README.md packaging/PKGBUILD "$BUILD_DIR/"
+          sed -i "s/^pkgver=.*/pkgver=${VERSION}/" "$BUILD_DIR/PKGBUILD"
+          chown -R builder:builder "$BUILD_DIR"
+          su - builder -c "cd '$BUILD_DIR' && makepkg -f --noconfirm"
+          cp "$BUILD_DIR"/*.pkg.tar.zst dist/
+
+      - name: Inspect and lint Arch package
+        run: |
+          ls -lh dist/*.pkg.tar.zst
+          namcap dist/*.pkg.tar.zst || true
+
+      - name: Upload Arch artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wayland-icon-fixer-arch
+          path: dist/*.pkg.tar.zst
+
   release:
-    needs: [build-deb, build-rpm]
+    needs: [build-deb, build-rpm, build-arch]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
@@ -105,6 +140,28 @@ jobs:
         with:
           name: wayland-icon-fixer-rpm
           path: release-assets
+
+      - name: Download Arch artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: wayland-icon-fixer-arch
+          path: release-assets
+
+      - name: Optional GPG sign release assets
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          if [ -z "${GPG_PRIVATE_KEY:-}" ]; then
+            echo "GPG_PRIVATE_KEY secret not set; skipping GPG signing."
+            exit 0
+          fi
+          echo "$GPG_PRIVATE_KEY" | gpg --batch --import
+          for f in release-assets/*; do
+            gpg --batch --yes --pinentry-mode loopback \
+              --passphrase "${GPG_PASSPHRASE:-}" \
+              --detach-sign --armor "$f"
+          done
 
       - name: Create GitHub Release
         uses: softprops/action-github-release@v2
