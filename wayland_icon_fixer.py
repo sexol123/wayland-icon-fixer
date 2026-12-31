@@ -30,6 +30,19 @@ DBUS_PATH = "/WindowReceiver"
 STEAM_EXEC_RE = re.compile(r"steam://rungameid/(\d+)", re.IGNORECASE)
 STEAM_ICON_RE = re.compile(r"steam_icon_(\d+)", re.IGNORECASE)
 
+LANGUAGES = [
+    ("en", "English"),
+    ("uk", "Українська"),
+    ("ru", "Русский"),
+    ("de", "Deutsch"),
+    ("fr", "Français"),
+    ("es", "Español"),
+    ("pt", "Português"),
+    ("pl", "Polski"),
+    ("zh", "简体中文"),
+    ("ja", "日本語"),
+]
+
 STRINGS = {
     "en": {
         "app_title": "Wayland Icon Fixer — KDE Plasma",
@@ -85,6 +98,62 @@ STRINGS = {
         "msg_desktop": (
             "Added StartupWMClass={wm} to:\n{path}\n\n"
             "Restart the game (or wait a few seconds) for KDE to refresh the icon."
+        ),
+    },
+    "uk": {
+        "app_title": "Wayland Icon Fixer — Фікс іконок KDE",
+        "lang_label": "Мова:",
+        "step1_title": "1. Визначити клас вікна (app_id / WM_CLASS)",
+        "pick_click": "Вибрати вікно кліком (перехрестя)",
+        "pick_list": "Вибрати з відкритих вікон",
+        "caption_label": "Заголовок вікна:",
+        "caption_ph": "Наприклад: Euro Truck Simulator 2",
+        "wmclass_label": "StartupWMClass:",
+        "wmclass_ph": "Наприклад: cs2 або steam_app_227300",
+        "win_hint": "Натисни кнопку вище, щоб зчитати параметри запущеної гри.",
+        "win_pick_prompt": "Клікни по вікну гри курсором-перехрестям...",
+        "win_pick_err": "Вибір скасовано або помилка: {err}",
+        "win_parse_err": "Не вдалося розібрати відповідь KWin.",
+        "win_info_class": "Вікно: «{caption}» | Клас (resourceClass): {rc}",
+        "win_info_empty": (
+            "Вікно: «{caption}» | Клас (resourceClass): (порожньо — гра не задає app_id). "
+            "Автоматично вибрано режим «Правило KWin за заголовком»."
+        ),
+        "win_info_df": " | Поточний .desktop: {df}",
+        "mode_desktop": "Прописати StartupWMClass у .desktop",
+        "mode_kwin": "Правило KWin за заголовком (якщо клас порожній)",
+        "step2_title": "2. Вибрати .desktop-файл ярлика (~/.local/share/applications)",
+        "search_ph": "Пошук за назвою або файлом...",
+        "games_only": "Лише ігри / Steam",
+        "reload": "Оновити",
+        "batch_steam": "Автофікс Steam (.desktop)",
+        "batch_title": "Пакетний фікс Steam",
+        "batch_done": "Оновлено ярликів Steam: {count} (додано StartupWMClass=steam_app_<ID>).",
+        "batch_none": "Немає що оновлювати: у всіх Steam-ярликів вже є StartupWMClass або не знайдено AppID.",
+        "apply_desktop": "Прописати StartupWMClass",
+        "apply_kwin": "Створити правило KWin",
+        "dbus_err_title": "Помилка DBus",
+        "dbus_kwin_err": "Не вдалося підключитися до org.kde.KWin /KWin.\nПереконайся, що використовується KDE Plasma (KWin).",
+        "dbus_script_err": "Інтерфейс org.kde.KWin /Scripting недоступний.",
+        "kwin_err_title": "Помилка KWin",
+        "windows_title": "Вікна",
+        "windows_empty": "Відкритих вікон не знайдено.",
+        "windows_dialog_title": "Вибери вікно гри",
+        "untitled": "(без заголовка)",
+        "empty": "(порожньо)",
+        "current_df": "(зараз: {df})",
+        "write_err_title": "Помилка запису",
+        "done_title": "Готово",
+        "status_kwin": "Готово: правило KWin для «{title}» -> {stem}",
+        "msg_kwin": (
+            "Правило KWin збережено у {path}:\n"
+            "Заголовок «{title}» -> {stem}.desktop\n\n"
+            "KWin перезавантажив правила — іконка на панелі має оновитися одразу."
+        ),
+        "status_desktop": "Готово: StartupWMClass={wm} записано у {file}",
+        "msg_desktop": (
+            "Рядок StartupWMClass={wm} додано до:\n{path}\n\n"
+            "Перезапусти гру (або зачекай кілька секунд), щоб KDE оновив іконку."
         ),
     },
     "ru": {
@@ -143,13 +212,406 @@ STRINGS = {
             "Перезапусти игру (или подожди пару секунд), чтобы KDE обновил иконку."
         ),
     },
+    "de": {
+        "app_title": "Wayland Icon Fixer — KDE Plasma",
+        "lang_label": "Sprache:",
+        "step1_title": "1. Fensterkennung ermitteln (app_id / WM_CLASS)",
+        "pick_click": "Fenster per Klick wählen (Fadenkreuz)",
+        "pick_list": "Aus offenen Fenstern wählen",
+        "caption_label": "Fenstertitel:",
+        "caption_ph": "z. B. Euro Truck Simulator 2",
+        "wmclass_label": "StartupWMClass:",
+        "wmclass_ph": "z. B. cs2 oder steam_app_227300",
+        "win_hint": "Klicke oben auf eine Schaltfläche, um die Eigenschaften des Spiels auszulesen.",
+        "win_pick_prompt": "Klicke mit dem Fadenkreuz auf das Spielfenster...",
+        "win_pick_err": "Auswahl abgebrochen oder Fehler: {err}",
+        "win_parse_err": "KWin-Antwort konnte nicht verarbeitet werden.",
+        "win_info_class": "Fenster: „{caption}“ | Klasse (resourceClass): {rc}",
+        "win_info_empty": (
+            "Fenster: „{caption}“ | Klasse (resourceClass): (leer — App setzt keine app_id). "
+            "Automatisch auf „KWin-Regel nach Fenstertitel“ umgestellt."
+        ),
+        "win_info_df": " | Aktuelle .desktop: {df}",
+        "mode_desktop": "StartupWMClass in .desktop schreiben",
+        "mode_kwin": "KWin-Regel nach Fenstertitel (bei leerer app_id)",
+        "step2_title": "2. .desktop-Verknüpfung wählen (~/.local/share/applications)",
+        "search_ph": "Nach Name oder Dateiname suchen...",
+        "games_only": "Nur Spiele / Steam",
+        "reload": "Aktualisieren",
+        "batch_steam": "Steam-Auto-Fix (.desktop)",
+        "batch_title": "Steam-Stapelkorrektur",
+        "batch_done": "{count} Steam-.desktop-Datei(en) mit StartupWMClass=steam_app_<ID> aktualisiert.",
+        "batch_none": "Keine Aktualisierung nötig (alle Steam-Dateien haben bereits StartupWMClass oder keine AppID).",
+        "apply_desktop": "StartupWMClass schreiben",
+        "apply_kwin": "KWin-Regel erstellen",
+        "dbus_err_title": "DBus-Fehler",
+        "dbus_kwin_err": "Verbindung zu org.kde.KWin /KWin fehlgeschlagen.\nStelle sicher, dass KDE Plasma (KWin) läuft.",
+        "dbus_script_err": "org.kde.KWin /Scripting-Schnittstelle nicht verfügbar.",
+        "kwin_err_title": "KWin-Fehler",
+        "windows_title": "Fenster",
+        "windows_empty": "Keine offenen Fenster gefunden.",
+        "windows_dialog_title": "Spielfenster auswählen",
+        "untitled": "(ohne Titel)",
+        "empty": "(leer)",
+        "current_df": "(aktuell: {df})",
+        "write_err_title": "Schreibfehler",
+        "done_title": "Fertig",
+        "status_kwin": "Fertig: KWin-Regel für „{title}“ -> {stem}",
+        "msg_kwin": (
+            "KWin-Regel gespeichert in {path}:\n"
+            "Titel „{title}“ -> {stem}.desktop\n\n"
+            "KWin hat die Regeln neu geladen — das Symbol sollte sich sofort aktualisieren."
+        ),
+        "status_desktop": "Fertig: StartupWMClass={wm} in {file} geschrieben",
+        "msg_desktop": (
+            "StartupWMClass={wm} hinzugefügt zu:\n{path}\n\n"
+            "Starte das Spiel neu (oder warte kurz), damit KDE das Symbol aktualisiert."
+        ),
+    },
+    "fr": {
+        "app_title": "Wayland Icon Fixer — KDE Plasma",
+        "lang_label": "Langue :",
+        "step1_title": "1. Détecter l'identité de la fenêtre (app_id / WM_CLASS)",
+        "pick_click": "Sélectionner par clic (viseur)",
+        "pick_list": "Choisir parmi les fenêtres ouvertes",
+        "caption_label": "Titre de la fenêtre :",
+        "caption_ph": "ex. Euro Truck Simulator 2",
+        "wmclass_label": "StartupWMClass :",
+        "wmclass_ph": "ex. cs2 ou steam_app_227300",
+        "win_hint": "Cliquez sur un bouton ci-dessus pour lire les propriétés du jeu.",
+        "win_pick_prompt": "Cliquez sur la fenêtre du jeu avec le viseur...",
+        "win_pick_err": "Sélection annulée ou erreur : {err}",
+        "win_parse_err": "Impossible d'analyser la réponse de KWin.",
+        "win_info_class": "Fenêtre : « {caption} » | Classe (resourceClass) : {rc}",
+        "win_info_empty": (
+            "Fenêtre : « {caption} » | Classe (resourceClass) : (vide — l'application ne définit pas d'app_id). "
+            "Passage automatique à « Règle KWin par titre »."
+        ),
+        "win_info_df": " | .desktop actuel : {df}",
+        "mode_desktop": "Écrire StartupWMClass dans .desktop",
+        "mode_kwin": "Règle KWin par titre (si app_id vide)",
+        "step2_title": "2. Sélectionner le raccourci .desktop (~/.local/share/applications)",
+        "search_ph": "Rechercher par nom ou fichier...",
+        "games_only": "Jeux / Steam uniquement",
+        "reload": "Actualiser",
+        "batch_steam": "Auto-fix Steam (.desktop)",
+        "batch_title": "Correction groupée Steam",
+        "batch_done": "{count} fichier(s) .desktop Steam mis à jour avec StartupWMClass=steam_app_<ID>.",
+        "batch_none": "Aucun fichier Steam à mettre à jour.",
+        "apply_desktop": "Écrire StartupWMClass",
+        "apply_kwin": "Créer une règle KWin",
+        "dbus_err_title": "Erreur DBus",
+        "dbus_kwin_err": "Impossible de se connecter à org.kde.KWin /KWin.\nVérifiez que KDE Plasma (KWin) est actif.",
+        "dbus_script_err": "L'interface org.kde.KWin /Scripting est indisponible.",
+        "kwin_err_title": "Erreur KWin",
+        "windows_title": "Fenêtres",
+        "windows_empty": "Aucune fenêtre ouverte trouvée.",
+        "windows_dialog_title": "Sélectionner la fenêtre du jeu",
+        "untitled": "(sans titre)",
+        "empty": "(vide)",
+        "current_df": "(actuel : {df})",
+        "write_err_title": "Erreur d'écriture",
+        "done_title": "Terminé",
+        "status_kwin": "Terminé : règle KWin pour « {title} » -> {stem}",
+        "msg_kwin": (
+            "Règle KWin enregistrée dans {path} :\n"
+            "Titre « {title} » -> {stem}.desktop\n\n"
+            "KWin a rechargé les règles — l'icône devrait se mettre à jour immédiatement."
+        ),
+        "status_desktop": "Terminé : StartupWMClass={wm} écrit dans {file}",
+        "msg_desktop": (
+            "StartupWMClass={wm} ajouté à :\n{path}\n\n"
+            "Redémarrez le jeu pour que KDE actualise l'icône."
+        ),
+    },
+    "es": {
+        "app_title": "Wayland Icon Fixer — KDE Plasma",
+        "lang_label": "Idioma:",
+        "step1_title": "1. Detectar identidad de ventana (app_id / WM_CLASS)",
+        "pick_click": "Elegir ventana haciendo clic",
+        "pick_list": "Elegir de ventanas abiertas",
+        "caption_label": "Título:",
+        "caption_ph": "ej. Euro Truck Simulator 2",
+        "wmclass_label": "StartupWMClass:",
+        "wmclass_ph": "ej. cs2 o steam_app_227300",
+        "win_hint": "Pulsa un botón arriba para leer las propiedades del juego en ejecución.",
+        "win_pick_prompt": "Haz clic en la ventana del juego con el cursor...",
+        "win_pick_err": "Selección cancelada o error: {err}",
+        "win_parse_err": "No se pudo analizar la respuesta de KWin.",
+        "win_info_class": "Ventana: «{caption}» | Clase (resourceClass): {rc}",
+        "win_info_empty": (
+            "Ventana: «{caption}» | Clase (resourceClass): (vacío — la app no define app_id). "
+            "Cambiado automáticamente a «Regla KWin por título»."
+        ),
+        "win_info_df": " | .desktop actual: {df}",
+        "mode_desktop": "Escribir StartupWMClass en .desktop",
+        "mode_kwin": "Regla KWin por título (si app_id está vacío)",
+        "step2_title": "2. Seleccionar acceso .desktop (~/.local/share/applications)",
+        "search_ph": "Buscar por nombre o archivo...",
+        "games_only": "Solo juegos / Steam",
+        "reload": "Actualizar",
+        "batch_steam": "Auto-fix Steam (.desktop)",
+        "batch_title": "Corrección masiva de Steam",
+        "batch_done": "Se actualizaron {count} archivo(s) .desktop de Steam con StartupWMClass=steam_app_<ID>.",
+        "batch_none": "No fue necesario actualizar ningún archivo de Steam.",
+        "apply_desktop": "Escribir StartupWMClass",
+        "apply_kwin": "Crear regla KWin",
+        "dbus_err_title": "Error DBus",
+        "dbus_kwin_err": "No se pudo conectar a org.kde.KWin /KWin.\nAsegúrate de usar KDE Plasma (KWin).",
+        "dbus_script_err": "La interfaz org.kde.KWin /Scripting no está disponible.",
+        "kwin_err_title": "Error de KWin",
+        "windows_title": "Ventanas",
+        "windows_empty": "No se encontraron ventanas abiertas.",
+        "windows_dialog_title": "Seleccionar ventana del juego",
+        "untitled": "(sin título)",
+        "empty": "(vacío)",
+        "current_df": "(actual: {df})",
+        "write_err_title": "Error de escritura",
+        "done_title": "Listo",
+        "status_kwin": "Listo: regla KWin para «{title}» -> {stem}",
+        "msg_kwin": (
+            "Regla KWin guardada en {path}:\n"
+            "Título «{title}» -> {stem}.desktop\n\n"
+            "KWin recargó las reglas — el icono del panel debería actualizarse al instante."
+        ),
+        "status_desktop": "Listo: StartupWMClass={wm} escrito en {file}",
+        "msg_desktop": (
+            "Se añadió StartupWMClass={wm} a:\n{path}\n\n"
+            "Reinicia el juego para que KDE actualice el icono."
+        ),
+    },
+    "pt": {
+        "app_title": "Wayland Icon Fixer — KDE Plasma",
+        "lang_label": "Idioma:",
+        "step1_title": "1. Detectar identidade da janela (app_id / WM_CLASS)",
+        "pick_click": "Selecionar janela por clique",
+        "pick_list": "Escolher das janelas abertas",
+        "caption_label": "Título:",
+        "caption_ph": "ex. Euro Truck Simulator 2",
+        "wmclass_label": "StartupWMClass:",
+        "wmclass_ph": "ex. cs2 ou steam_app_227300",
+        "win_hint": "Clique num botão acima para ler as propriedades da janela do jogo.",
+        "win_pick_prompt": "Clique na janela do jogo com a mira...",
+        "win_pick_err": "Seleção cancelada ou erro: {err}",
+        "win_parse_err": "Falha ao analisar a resposta do KWin.",
+        "win_info_class": "Janela: «{caption}» | Classe (resourceClass): {rc}",
+        "win_info_empty": (
+            "Janela: «{caption}» | Classe (resourceClass): (vazio — o app não define app_id). "
+            "Alterado automaticamente para «Regra KWin por título»."
+        ),
+        "win_info_df": " | .desktop atual: {df}",
+        "mode_desktop": "Gravar StartupWMClass no .desktop",
+        "mode_kwin": "Regra KWin por título (para app_id vazio)",
+        "step2_title": "2. Selecionar atalho .desktop (~/.local/share/applications)",
+        "search_ph": "Pesquisar por nome ou arquivo...",
+        "games_only": "Apenas jogos / Steam",
+        "reload": "Atualizar",
+        "batch_steam": "Auto-fix Steam (.desktop)",
+        "batch_title": "Correção em lote Steam",
+        "batch_done": "{count} arquivo(s) .desktop do Steam atualizados com StartupWMClass=steam_app_<ID>.",
+        "batch_none": "Nenhum arquivo do Steam precisou de atualização.",
+        "apply_desktop": "Gravar StartupWMClass",
+        "apply_kwin": "Criar regra KWin",
+        "dbus_err_title": "Erro DBus",
+        "dbus_kwin_err": "Não foi possível conectar a org.kde.KWin /KWin.\nCertifique-se de usar KDE Plasma (KWin).",
+        "dbus_script_err": "Interface org.kde.KWin /Scripting indisponível.",
+        "kwin_err_title": "Erro do KWin",
+        "windows_title": "Janelas",
+        "windows_empty": "Nenhuma janela aberta encontrada.",
+        "windows_dialog_title": "Selecionar janela do jogo",
+        "untitled": "(sem título)",
+        "empty": "(vazio)",
+        "current_df": "(atual: {df})",
+        "write_err_title": "Erro de gravação",
+        "done_title": "Concluído",
+        "status_kwin": "Concluído: regra KWin para «{title}» -> {stem}",
+        "msg_kwin": (
+            "Regra KWin salva em {path}:\n"
+            "Título «{title}» -> {stem}.desktop\n\n"
+            "O KWin recarregou as regras — o ícone deve atualizar imediatamente."
+        ),
+        "status_desktop": "Concluído: StartupWMClass={wm} gravado em {file}",
+        "msg_desktop": (
+            "StartupWMClass={wm} adicionado em:\n{path}\n\n"
+            "Reinicie o jogo para o KDE atualizar o ícone."
+        ),
+    },
+    "pl": {
+        "app_title": "Wayland Icon Fixer — KDE Plasma",
+        "lang_label": "Język:",
+        "step1_title": "1. Wykryj identyfikator okna (app_id / WM_CLASS)",
+        "pick_click": "Wskaż okno kliknięciem (celownik)",
+        "pick_list": "Wybierz z otwartych okien",
+        "caption_label": "Tytuł okna:",
+        "caption_ph": "np. Euro Truck Simulator 2",
+        "wmclass_label": "StartupWMClass:",
+        "wmclass_ph": "np. cs2 lub steam_app_227300",
+        "win_hint": "Kliknij przycisk powyżej, aby odczytać właściwości uruchomionej gry.",
+        "win_pick_prompt": "Kliknij okno gry celownikiem...",
+        "win_pick_err": "Anulowano wybór lub błąd: {err}",
+        "win_parse_err": "Nie udało się przetworzyć odpowiedzi KWin.",
+        "win_info_class": "Okno: „{caption}” | Klasa (resourceClass): {rc}",
+        "win_info_empty": (
+            "Okno: „{caption}” | Klasa (resourceClass): (puste — aplikacja nie ustawia app_id). "
+            "Automatycznie wybrano tryb „Reguła KWin wg tytułu”."
+        ),
+        "win_info_df": " | Bieżący .desktop: {df}",
+        "mode_desktop": "Zapisz StartupWMClass w .desktop",
+        "mode_kwin": "Reguła KWin wg tytułu (dla pustego app_id)",
+        "step2_title": "2. Wybierz skrót .desktop (~/.local/share/applications)",
+        "search_ph": "Szukaj po nazwie lub pliku...",
+        "games_only": "Tylko gry / Steam",
+        "reload": "Odśwież",
+        "batch_steam": "Auto-fix Steam (.desktop)",
+        "batch_title": "Masowa naprawa Steam",
+        "batch_done": "Zaktualizowano plików .desktop Steam: {count} (dodano StartupWMClass=steam_app_<ID>).",
+        "batch_none": "Brak plików Steam wymagających aktualizacji.",
+        "apply_desktop": "Zapisz StartupWMClass",
+        "apply_kwin": "Utwórz regułę KWin",
+        "dbus_err_title": "Błąd DBus",
+        "dbus_kwin_err": "Nie można połączyć z org.kde.KWin /KWin.\nUpewnij się, że używasz KDE Plasma (KWin).",
+        "dbus_script_err": "Interfejs org.kde.KWin /Scripting jest niedostępny.",
+        "kwin_err_title": "Błąd KWin",
+        "windows_title": "Okna",
+        "windows_empty": "Nie znaleziono otwartych okien.",
+        "windows_dialog_title": "Wybierz okno gry",
+        "untitled": "(bez tytułu)",
+        "empty": "(puste)",
+        "current_df": "(obecnie: {df})",
+        "write_err_title": "Błąd zapisu",
+        "done_title": "Gotowe",
+        "status_kwin": "Gotowe: reguła KWin dla „{title}” -> {stem}",
+        "msg_kwin": (
+            "Reguła KWin zapisana w {path}:\n"
+            "Tytuł „{title}” -> {stem}.desktop\n\n"
+            "KWin przeładował reguły — ikona na panelu powinna odświeżyć się od razu."
+        ),
+        "status_desktop": "Gotowe: StartupWMClass={wm} zapisano w {file}",
+        "msg_desktop": (
+            "Dodano StartupWMClass={wm} do:\n{path}\n\n"
+            "Uruchom ponownie grę, aby KDE odświeżyło ikonę."
+        ),
+    },
+    "zh": {
+        "app_title": "Wayland Icon Fixer — KDE Plasma",
+        "lang_label": "语言:",
+        "step1_title": "1. 检测窗口标识 (app_id / WM_CLASS)",
+        "pick_click": "点击选择窗口 (十字准星)",
+        "pick_list": "从已打开的窗口中选择",
+        "caption_label": "窗口标题:",
+        "caption_ph": "例如: Euro Truck Simulator 2",
+        "wmclass_label": "StartupWMClass:",
+        "wmclass_ph": "例如: cs2 或 steam_app_227300",
+        "win_hint": "点击上方按钮以读取正在运行的游戏窗口属性。",
+        "win_pick_prompt": "请使用十字准星点击游戏窗口...",
+        "win_pick_err": "已取消选择或出错: {err}",
+        "win_parse_err": "无法解析 KWin 返回的数据。",
+        "win_info_class": "窗口: “{caption}” | 类 (resourceClass): {rc}",
+        "win_info_empty": (
+            "窗口: “{caption}” | 类 (resourceClass): (空 — 应用未设置 app_id)。"
+            "已自动切换为“按标题创建 KWin 规则”。"
+        ),
+        "win_info_df": " | 当前 .desktop: {df}",
+        "mode_desktop": "将 StartupWMClass 写入 .desktop",
+        "mode_kwin": "按窗口标题创建 KWin 规则 (用于空 app_id)",
+        "step2_title": "2. 选择 .desktop 快捷方式 (~/.local/share/applications)",
+        "search_ph": "按名称或文件名搜索...",
+        "games_only": "仅显示游戏 / Steam",
+        "reload": "刷新",
+        "batch_steam": "批量修复 Steam (.desktop)",
+        "batch_title": "Steam 批量修复",
+        "batch_done": "已更新 {count} 个 Steam .desktop 文件 (添加 StartupWMClass=steam_app_<ID>)。",
+        "batch_none": "没有需要更新的 Steam .desktop 文件。",
+        "apply_desktop": "写入 StartupWMClass",
+        "apply_kwin": "创建 KWin 规则",
+        "dbus_err_title": "DBus 错误",
+        "dbus_kwin_err": "无法连接到 org.kde.KWin /KWin。\n请确保正在使用 KDE Plasma (KWin)。",
+        "dbus_script_err": "org.kde.KWin /Scripting 接口不可用。",
+        "kwin_err_title": "KWin 错误",
+        "windows_title": "窗口",
+        "windows_empty": "未找到常规打开的窗口。",
+        "windows_dialog_title": "选择游戏窗口",
+        "untitled": "(无标题)",
+        "empty": "(空)",
+        "current_df": "(当前: {df})",
+        "write_err_title": "写入错误",
+        "done_title": "完成",
+        "status_kwin": "完成: 已为“{title}”创建 KWin 规则 -> {stem}",
+        "msg_kwin": (
+            "KWin 规则已保存至 {path}:\n"
+            "标题 “{title}” -> {stem}.desktop\n\n"
+            "KWin 已重新加载规则 — 任务栏图标应立即更新。"
+        ),
+        "status_desktop": "完成: 已将 StartupWMClass={wm} 写入 {file}",
+        "msg_desktop": (
+            "已将 StartupWMClass={wm} 添加到:\n{path}\n\n"
+            "请重启游戏以便 KDE 刷新图标。"
+        ),
+    },
+    "ja": {
+        "app_title": "Wayland Icon Fixer — KDE Plasma",
+        "lang_label": "言語:",
+        "step1_title": "1. ウィンドウ識別子を取得 (app_id / WM_CLASS)",
+        "pick_click": "クリックしてウィンドウを選択",
+        "pick_list": "開いているウィンドウから選択",
+        "caption_label": "タイトル:",
+        "caption_ph": "例: Euro Truck Simulator 2",
+        "wmclass_label": "StartupWMClass:",
+        "wmclass_ph": "例: cs2 または steam_app_227300",
+        "win_hint": "上のボタンを押して実行中のゲームウィンドウ情報を取得します。",
+        "win_pick_prompt": "十字カーソルでゲームのウィンドウをクリックしてください...",
+        "win_pick_err": "選択がキャンセルされたかエラーが発生しました: {err}",
+        "win_parse_err": "KWin の応答を解析できませんでした。",
+        "win_info_class": "ウィンドウ: 「{caption}」 | クラス (resourceClass): {rc}",
+        "win_info_empty": (
+            "ウィンドウ: 「{caption}」 | クラス (resourceClass): (空 — app_id 未設定)。"
+            "「タイトルによる KWin ルール」に自動切り替えしました。"
+        ),
+        "win_info_df": " | 現在の .desktop: {df}",
+        "mode_desktop": ".desktop に StartupWMClass を書き込む",
+        "mode_kwin": "タイトルで KWin ルールを作成 (空の app_id 用)",
+        "step2_title": "2. .desktop ショートカットを選択 (~/.local/share/applications)",
+        "search_ph": "名前またはファイル名で検索...",
+        "games_only": "ゲーム / Steam のみ",
+        "reload": "更新",
+        "batch_steam": "Steam 一括修正 (.desktop)",
+        "batch_title": "Steam 一括自動修正",
+        "batch_done": "{count} 件の Steam .desktop ファイルを更新しました (StartupWMClass=steam_app_<ID>)。",
+        "batch_none": "更新が必要な Steam .desktop ファイルはありませんでした。",
+        "apply_desktop": "StartupWMClass を書き込む",
+        "apply_kwin": "KWin ルールを作成",
+        "dbus_err_title": "DBus エラー",
+        "dbus_kwin_err": "org.kde.KWin /KWin に接続できませんでした。\nKDE Plasma (KWin) を使用しているか確認してください。",
+        "dbus_script_err": "org.kde.KWin /Scripting インターフェースが利用できません。",
+        "kwin_err_title": "KWin エラー",
+        "windows_title": "ウィンドウ",
+        "windows_empty": "開いているウィンドウが見つかりませんでした。",
+        "windows_dialog_title": "ゲームウィンドウを選択",
+        "untitled": "(無題)",
+        "empty": "(空)",
+        "current_df": "(現在: {df})",
+        "write_err_title": "書き込みエラー",
+        "done_title": "完了",
+        "status_kwin": "完了: 「{title}」の KWin ルール -> {stem}",
+        "msg_kwin": (
+            "KWin ルールを {path} に保存しました:\n"
+            "タイトル 「{title}」 -> {stem}.desktop\n\n"
+            "KWin がルールを再読み込みしました。パネルのアイコンがすぐに更新されます。"
+        ),
+        "status_desktop": "完了: StartupWMClass={wm} を {file} に書き込みました",
+        "msg_desktop": (
+            "StartupWMClass={wm} を追加しました:\n{path}\n\n"
+            "アイコンを更新するにはゲームを再起動してください。"
+        ),
+    },
 }
 
 
 def detect_default_language() -> str:
-    """Return 'ru' for Russian system locales, otherwise 'en'."""
+    """Return matching supported language code from system locale, defaulting to 'en'."""
     loc = QtCore.QLocale.system().name().lower()
-    return "ru" if loc.startswith("ru") else "en"
+    prefix = loc.split("_")[0].split("-")[0]
+    return prefix if prefix in STRINGS else "en"
 
 
 def parse_desktop_file(path: Path) -> dict:
@@ -437,9 +899,10 @@ class MainWindow(QtWidgets.QMainWindow):
 
         self.lang_label = QtWidgets.QLabel()
         self.lang_combo = QtWidgets.QComboBox()
-        self.lang_combo.addItem("English", "en")
-        self.lang_combo.addItem("Русский", "ru")
-        self.lang_combo.setCurrentIndex(1 if self.lang == "ru" else 0)
+        for code, label in LANGUAGES:
+            self.lang_combo.addItem(label, code)
+        idx = next((i for i, (code, _) in enumerate(LANGUAGES) if code == self.lang), 0)
+        self.lang_combo.setCurrentIndex(idx)
         self.lang_combo.currentIndexChanged.connect(self._on_language_changed)
         top_bar.addWidget(self.lang_label)
         top_bar.addWidget(self.lang_combo)
