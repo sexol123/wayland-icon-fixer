@@ -6,6 +6,8 @@
 
 A lightweight PyQt6 utility for **KDE Plasma (Wayland)** that fixes generic Wayland / XWayland taskbar icons for Steam games (native Linux, Proton, or non-Steam shortcuts) and other applications.
 
+![Wayland Icon Fixer Screenshot](assets/screenshot.png)
+
 ## Why does this happen?
 
 On KDE Plasma Wayland, games often show the generic Wayland or XWayland icon on the panel instead of their real icon:
