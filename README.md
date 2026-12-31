@@ -75,12 +75,3 @@ QT_QPA_PLATFORM=offscreen python3 -m unittest discover -s tests -v
 ```
 
 ---
-
-## Краткая справка (RU)
-
-Утилита для **KDE Plasma (Wayland)**, которая чинит стандартный значок Wayland/XWayland у игр на панели задач:
-- Определяет `resourceClass`, заголовок окна и `SteamAppId` (из `/proc/<pid>/environ`) через DBus KWin — кликом или из списка открытых окон.
-- Поддерживает 4 способа исправления (с кратким пояснением прямо в интерфейсе): запись `StartupWMClass`, правило KWin в `~/.config/kwinrulesrc` (точное или по подстроке) с мгновенным `reconfigure`, создание симлинка `<app_id>.desktop` и генератор параметров запуска Steam (`SDL_VIDEO_WAYLAND_WMCLASS` / `SDL_VIDEODRIVER=x11`).
-- Умеет пакетно фиксить Steam-ярлыки (`StartupWMClass=steam_app_<ID>`).
-- Опционально (через **Настройки**): системный трей, автозапуск (`--tray`), сервис `systemd --user` и фоновое автоисправление по событию `windowAdded`.
-- Доступна на 10 языках, включая русский, украинский и английский.
