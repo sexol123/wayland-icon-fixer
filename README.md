@@ -16,6 +16,7 @@ On KDE Plasma Wayland, games often show the generic Wayland/XWayland icon on the
   - Writes `StartupWMClass` to the selected `.desktop` file when `resourceClass` is present.
   - Automatically switches to creating a **KWin Window Rule** (`~/.config/kwinrulesrc` + `KWin.reconfigure()`) when `resourceClass` is empty, updating the panel icon immediately.
 - **Batch Steam Auto-fix:** Scans `~/.local/share/applications/*.desktop` and adds `StartupWMClass=steam_app_<ID>` to all Steam shortcuts missing it.
+- **System Tray & Background Auto-fix:** Minimize to tray (`--tray` CLI flag supported), autostart on login option, watches `~/.local/share/applications/` for new Steam shortcuts, and periodically scans unmatched running game windows to fix them automatically.
 - **Multilingual UI (10 languages):** English, Українська, Русский, Deutsch, Français, Español, Português, Polski, 简体中文, 日本語 (auto-detected from system locale, switchable in the UI).
 
 ## Requirements

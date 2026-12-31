@@ -24,6 +24,7 @@ from PyQt6 import QtCore, QtDBus, QtGui, QtWidgets
 
 LOCAL_APPS_DIR = Path.home() / ".local" / "share" / "applications"
 KWIN_RULES_PATH = Path.home() / ".config" / "kwinrulesrc"
+AUTOSTART_FILE = Path.home() / ".config" / "autostart" / "wayland-icon-fixer.desktop"
 DBUS_IFACE = "com.local.WaylandIconFixer"
 DBUS_PATH = "/WindowReceiver"
 
@@ -99,6 +100,15 @@ STRINGS = {
             "Added StartupWMClass={wm} to:\n{path}\n\n"
             "Restart the game (or wait a few seconds) for KDE to refresh the icon."
         ),
+        "tray_show": "Open Window",
+        "tray_bg_autofix": "Background Auto-fix",
+        "tray_run_now": "Run Auto-fix Now",
+        "tray_quit": "Quit",
+        "opt_minimize_tray": "Minimize to tray on close",
+        "opt_bg_autofix": "Background auto-fix (Steam & running games)",
+        "opt_autostart": "Start in tray on login",
+        "tray_msg_steam": "Auto-fixed {count} Steam .desktop file(s).",
+        "tray_msg_window": "Auto-fixed icon for \"{caption}\" -> {stem}.",
     },
     "uk": {
         "app_title": "Wayland Icon Fixer — Фікс іконок KDE",
@@ -155,6 +165,15 @@ STRINGS = {
             "Рядок StartupWMClass={wm} додано до:\n{path}\n\n"
             "Перезапусти гру (або зачекай кілька секунд), щоб KDE оновив іконку."
         ),
+        "tray_show": "Відкрити вікно",
+        "tray_bg_autofix": "Автовиправлення у фоні",
+        "tray_run_now": "Запустити автовиправлення зараз",
+        "tray_quit": "Вихід",
+        "opt_minimize_tray": "Згортати в трей при закритті",
+        "opt_bg_autofix": "Автовиправлення у фоні (Steam та запущені ігри)",
+        "opt_autostart": "Запускати в треї при вході",
+        "tray_msg_steam": "Автоматично оновлено ярликів Steam: {count}.",
+        "tray_msg_window": "Автоматично виправлено іконку для «{caption}» -> {stem}.",
     },
     "ru": {
         "app_title": "Wayland Icon Fixer — Фикс иконок KDE",
@@ -211,6 +230,15 @@ STRINGS = {
             "Строка StartupWMClass={wm} добавлена в:\n{path}\n\n"
             "Перезапусти игру (или подожди пару секунд), чтобы KDE обновил иконку."
         ),
+        "tray_show": "Открыть окно",
+        "tray_bg_autofix": "Автоисправление в фоне",
+        "tray_run_now": "Запустить автоисправление сейчас",
+        "tray_quit": "Выход",
+        "opt_minimize_tray": "Сворачивать в трей при закрытии",
+        "opt_bg_autofix": "Автоисправление в фоне (Steam и запущенные игры)",
+        "opt_autostart": "Запускать в трее при входе",
+        "tray_msg_steam": "Автоматически обновлено ярлыков Steam: {count}.",
+        "tray_msg_window": "Автоматически исправлена иконка для «{caption}» -> {stem}.",
     },
     "de": {
         "app_title": "Wayland Icon Fixer — KDE Plasma",
@@ -267,6 +295,15 @@ STRINGS = {
             "StartupWMClass={wm} hinzugefügt zu:\n{path}\n\n"
             "Starte das Spiel neu (oder warte kurz), damit KDE das Symbol aktualisiert."
         ),
+        "tray_show": "Fenster öffnen",
+        "tray_bg_autofix": "Hintergrund-Auto-Fix",
+        "tray_run_now": "Auto-Fix jetzt ausführen",
+        "tray_quit": "Beenden",
+        "opt_minimize_tray": "Beim Schließen in den Tray minimieren",
+        "opt_bg_autofix": "Hintergrund-Auto-Fix (Steam & laufende Spiele)",
+        "opt_autostart": "Beim Anmelden im Tray starten",
+        "tray_msg_steam": "{count} Steam-.desktop-Datei(en) automatisch korrigiert.",
+        "tray_msg_window": "Symbol für „{caption}“ automatisch korrigiert -> {stem}.",
     },
     "fr": {
         "app_title": "Wayland Icon Fixer — KDE Plasma",
@@ -323,6 +360,15 @@ STRINGS = {
             "StartupWMClass={wm} ajouté à :\n{path}\n\n"
             "Redémarrez le jeu pour que KDE actualise l'icône."
         ),
+        "tray_show": "Ouvrir la fenêtre",
+        "tray_bg_autofix": "Correction auto en arrière-plan",
+        "tray_run_now": "Exécuter la correction maintenant",
+        "tray_quit": "Quitter",
+        "opt_minimize_tray": "Réduire dans la zone de notification à la fermeture",
+        "opt_bg_autofix": "Correction auto en arrière-plan (Steam et jeux)",
+        "opt_autostart": "Démarrer dans le tray à la connexion",
+        "tray_msg_steam": "{count} fichier(s) .desktop Steam corrigé(s) automatiquement.",
+        "tray_msg_window": "Icône corrigée automatiquement pour « {caption} » -> {stem}.",
     },
     "es": {
         "app_title": "Wayland Icon Fixer — KDE Plasma",
@@ -379,6 +425,15 @@ STRINGS = {
             "Se añadió StartupWMClass={wm} a:\n{path}\n\n"
             "Reinicia el juego para que KDE actualice el icono."
         ),
+        "tray_show": "Abrir ventana",
+        "tray_bg_autofix": "Autocorrección en segundo plano",
+        "tray_run_now": "Ejecutar autocorrección ahora",
+        "tray_quit": "Salir",
+        "opt_minimize_tray": "Minimizar a la bandeja al cerrar",
+        "opt_bg_autofix": "Autocorrección en segundo plano (Steam y juegos)",
+        "opt_autostart": "Iniciar en bandeja al iniciar sesión",
+        "tray_msg_steam": "Se corrigieron automáticamente {count} archivo(s) .desktop de Steam.",
+        "tray_msg_window": "Icono corregido automáticamente para «{caption}» -> {stem}.",
     },
     "pt": {
         "app_title": "Wayland Icon Fixer — KDE Plasma",
@@ -435,6 +490,15 @@ STRINGS = {
             "StartupWMClass={wm} adicionado em:\n{path}\n\n"
             "Reinicie o jogo para o KDE atualizar o ícone."
         ),
+        "tray_show": "Abrir janela",
+        "tray_bg_autofix": "Correção automática em segundo plano",
+        "tray_run_now": "Executar correção agora",
+        "tray_quit": "Sair",
+        "opt_minimize_tray": "Minimizar para a bandeja ao fechar",
+        "opt_bg_autofix": "Correção automática em segundo plano (Steam e jogos)",
+        "opt_autostart": "Iniciar na bandeja ao entrar",
+        "tray_msg_steam": "{count} arquivo(s) .desktop do Steam corrigidos automaticamente.",
+        "tray_msg_window": "Ícone corrigido automaticamente para «{caption}» -> {stem}.",
     },
     "pl": {
         "app_title": "Wayland Icon Fixer — KDE Plasma",
@@ -491,6 +555,15 @@ STRINGS = {
             "Dodano StartupWMClass={wm} do:\n{path}\n\n"
             "Uruchom ponownie grę, aby KDE odświeżyło ikonę."
         ),
+        "tray_show": "Otwórz okno",
+        "tray_bg_autofix": "Automatyczna naprawa w tle",
+        "tray_run_now": "Uruchom naprawę teraz",
+        "tray_quit": "Zakończ",
+        "opt_minimize_tray": "Minimalizuj do zasobnika przy zamknięciu",
+        "opt_bg_autofix": "Automatyczna naprawa w tle (Steam i uruchomione gry)",
+        "opt_autostart": "Uruchamiaj w zasobniku po zalogowaniu",
+        "tray_msg_steam": "Automatycznie naprawiono plików .desktop Steam: {count}.",
+        "tray_msg_window": "Automatycznie naprawiono ikonę dla „{caption}” -> {stem}.",
     },
     "zh": {
         "app_title": "Wayland Icon Fixer — KDE Plasma",
@@ -547,6 +620,15 @@ STRINGS = {
             "已将 StartupWMClass={wm} 添加到:\n{path}\n\n"
             "请重启游戏以便 KDE 刷新图标。"
         ),
+        "tray_show": "打开窗口",
+        "tray_bg_autofix": "后台自动修复",
+        "tray_run_now": "立即运行自动修复",
+        "tray_quit": "退出",
+        "opt_minimize_tray": "关闭时最小化到托盘",
+        "opt_bg_autofix": "后台自动修复 (Steam 与运行中的游戏)",
+        "opt_autostart": "登录时在托盘中启动",
+        "tray_msg_steam": "已自动修复 {count} 个 Steam .desktop 文件。",
+        "tray_msg_window": "已为“{caption}”自动修复图标 -> {stem}。",
     },
     "ja": {
         "app_title": "Wayland Icon Fixer — KDE Plasma",
@@ -603,6 +685,15 @@ STRINGS = {
             "StartupWMClass={wm} を追加しました:\n{path}\n\n"
             "アイコンを更新するにはゲームを再起動してください。"
         ),
+        "tray_show": "ウィンドウを開く",
+        "tray_bg_autofix": "バックグラウンド自動修正",
+        "tray_run_now": "今すぐ自動修正を実行",
+        "tray_quit": "終了",
+        "opt_minimize_tray": "閉じるボタンでトレイに最小化",
+        "opt_bg_autofix": "バックグラウンド自動修正 (Steam と実行中のゲーム)",
+        "opt_autostart": "ログイン時にトレイで起動",
+        "tray_msg_steam": "{count} 件の Steam .desktop ファイルを自動修正しました。",
+        "tray_msg_window": "「{caption}」のアイコンを自動修正しました -> {stem}。",
     },
 }
 
@@ -839,6 +930,59 @@ def resolve_qicon(icon_name: str) -> QtGui.QIcon:
     return QtGui.QIcon.fromTheme("application-x-executable")
 
 
+def is_autostart_enabled(autostart_file: Path = AUTOSTART_FILE) -> bool:
+    return autostart_file.is_file()
+
+
+def set_autostart_enabled(enabled: bool, autostart_file: Path = AUTOSTART_FILE) -> None:
+    if enabled:
+        autostart_file.parent.mkdir(parents=True, exist_ok=True)
+        script_path = Path(__file__).resolve()
+        autostart_file.write_text(
+            "[Desktop Entry]\n"
+            "Name=Wayland Icon Fixer\n"
+            "Comment=Fix generic Wayland icons in KDE Plasma\n"
+            f"Exec=python3 \"{script_path}\" --tray\n"
+            "Icon=preferences-desktop-icons\n"
+            "Terminal=false\n"
+            "Type=Application\n"
+            "X-KDE-autostart-after=panel\n",
+            encoding="utf-8",
+        )
+    elif autostart_file.exists():
+        autostart_file.unlink()
+
+
+def find_confident_game_match(entries: list[dict], caption: str, res_class: str) -> dict | None:
+    """Return a high-confidence game .desktop entry match for background auto-fix."""
+    cap_lower = caption.strip().lower()
+    rc_lower = res_class.strip().lower()
+    if not cap_lower and not rc_lower:
+        return None
+
+    best_entry = None
+    best_score = 0.0
+
+    for entry in entries:
+        if not entry["is_steam_or_game"]:
+            continue
+        app_id = entry["steam_app_id"]
+        if rc_lower and app_id and rc_lower == f"steam_app_{app_id}":
+            return entry
+
+        name_lower = entry["name"].strip().lower()
+        if cap_lower and cap_lower == name_lower:
+            return entry
+
+        if cap_lower and name_lower:
+            score = SequenceMatcher(None, cap_lower, name_lower).ratio()
+            if score > best_score:
+                best_score = score
+                best_entry = entry
+
+    return best_entry if best_score >= 0.78 else None
+
+
 class WindowReceiver(QtCore.QObject):
     """DBus receiver for KWin scripting window list."""
 
@@ -857,8 +1001,10 @@ class WindowReceiver(QtCore.QObject):
 class MainWindow(QtWidgets.QMainWindow):
     def __init__(self) -> None:
         super().__init__()
-        self.lang = detect_default_language()
-        self.resize(780, 600)
+        self.settings = QtCore.QSettings("WaylandIconFixer", "WaylandIconFixer")
+        saved_lang = str(self.settings.value("language", "") or "")
+        self.lang = saved_lang if saved_lang in STRINGS else detect_default_language()
+        self.resize(780, 650)
 
         self.bus = QtDBus.QDBusConnection.sessionBus()
         self.dbus_service_name = f"com.local.WaylandIconFixer.p{os.getpid()}"
@@ -874,8 +1020,13 @@ class MainWindow(QtWidgets.QMainWindow):
 
         self._desktop_entries: list[dict] = []
         self._pending_watcher: QtDBus.QDBusPendingCallWatcher | None = None
+        self._silent_scan_pending = False
+        self._auto_fixed_windows: set[tuple[str, str]] = set()
+        self._force_quit = False
 
         self._build_ui()
+        self._setup_tray()
+        self._setup_background_watchers()
         self._retranslate_ui()
         self._load_desktop_files()
 
@@ -983,6 +1134,28 @@ class MainWindow(QtWidgets.QMainWindow):
 
         layout.addWidget(self.step2_group, 1)
 
+        # Background & Tray options
+        opts_row = QtWidgets.QHBoxLayout()
+        self.minimize_tray_cb = QtWidgets.QCheckBox()
+        self.minimize_tray_cb.setChecked(self.settings.value("minimize_to_tray", True, type=bool))
+        self.minimize_tray_cb.toggled.connect(
+            lambda val: self.settings.setValue("minimize_to_tray", val)
+        )
+
+        self.bg_autofix_cb = QtWidgets.QCheckBox()
+        self.bg_autofix_cb.setChecked(self.settings.value("bg_autofix", True, type=bool))
+        self.bg_autofix_cb.toggled.connect(self._on_bg_autofix_toggled)
+
+        self.autostart_cb = QtWidgets.QCheckBox()
+        self.autostart_cb.setChecked(is_autostart_enabled())
+        self.autostart_cb.toggled.connect(self._on_autostart_toggled)
+
+        opts_row.addWidget(self.minimize_tray_cb)
+        opts_row.addWidget(self.bg_autofix_cb)
+        opts_row.addWidget(self.autostart_cb)
+        opts_row.addStretch(1)
+        layout.addLayout(opts_row)
+
         # Bottom action bar
         bottom_row = QtWidgets.QHBoxLayout()
         self.status_label = QtWidgets.QLabel("")
@@ -999,7 +1172,123 @@ class MainWindow(QtWidgets.QMainWindow):
 
     def _on_language_changed(self) -> None:
         self.lang = self.lang_combo.currentData()
+        self.settings.setValue("language", self.lang)
         self._retranslate_ui()
+
+    def _setup_tray(self) -> None:
+        self.tray_icon = QtWidgets.QSystemTrayIcon(
+            resolve_qicon("preferences-desktop-icons"), self
+        )
+        self.tray_menu = QtWidgets.QMenu()
+        self.tray_show_act = self.tray_menu.addAction("")
+        self.tray_show_act.triggered.connect(self._show_and_raise)
+
+        self.tray_bg_act = self.tray_menu.addAction("")
+        self.tray_bg_act.setCheckable(True)
+        self.tray_bg_act.setChecked(self.bg_autofix_cb.isChecked())
+        self.tray_bg_act.toggled.connect(self.bg_autofix_cb.setChecked)
+
+        self.tray_run_act = self.tray_menu.addAction("")
+        self.tray_run_act.triggered.connect(self._run_background_cycle_now)
+
+        self.tray_menu.addSeparator()
+        self.tray_quit_act = self.tray_menu.addAction("")
+        self.tray_quit_act.triggered.connect(self._quit_app)
+
+        self.tray_icon.setContextMenu(self.tray_menu)
+        self.tray_icon.activated.connect(self._on_tray_activated)
+        if QtWidgets.QSystemTrayIcon.isSystemTrayAvailable():
+            self.tray_icon.show()
+
+    def _setup_background_watchers(self) -> None:
+        self.fs_watcher = QtCore.QFileSystemWatcher(self)
+        if LOCAL_APPS_DIR.is_dir():
+            self.fs_watcher.addPath(str(LOCAL_APPS_DIR))
+        self.fs_watcher.directoryChanged.connect(self._on_apps_dir_changed)
+
+        self.bg_timer = QtCore.QTimer(self)
+        self.bg_timer.setInterval(10_000)
+        self.bg_timer.timeout.connect(self._on_bg_timer)
+        if self.bg_autofix_cb.isChecked():
+            self.bg_timer.start()
+
+    def _on_tray_activated(self, reason: QtWidgets.QSystemTrayIcon.ActivationReason) -> None:
+        if reason in (
+            QtWidgets.QSystemTrayIcon.ActivationReason.Trigger,
+            QtWidgets.QSystemTrayIcon.ActivationReason.DoubleClick,
+        ):
+            if self.isVisible():
+                self.hide()
+            else:
+                self._show_and_raise()
+
+    def _show_and_raise(self) -> None:
+        self.showNormal()
+        self.raise_()
+        self.activateWindow()
+
+    def _quit_app(self) -> None:
+        self._force_quit = True
+        self.tray_icon.hide()
+        QtWidgets.QApplication.quit()
+
+    def closeEvent(self, event: QtGui.QCloseEvent) -> None:
+        if (
+            not self._force_quit
+            and self.minimize_tray_cb.isChecked()
+            and self.tray_icon.isVisible()
+        ):
+            event.ignore()
+            self.hide()
+            return
+        super().closeEvent(event)
+
+    def _on_bg_autofix_toggled(self, enabled: bool) -> None:
+        self.settings.setValue("bg_autofix", enabled)
+        if hasattr(self, "tray_bg_act") and self.tray_bg_act.isChecked() != enabled:
+            self.tray_bg_act.setChecked(enabled)
+        if enabled:
+            self.bg_timer.start()
+        else:
+            self.bg_timer.stop()
+
+    def _on_autostart_toggled(self, enabled: bool) -> None:
+        try:
+            set_autostart_enabled(enabled)
+        except OSError as exc:
+            QtWidgets.QMessageBox.critical(self, self._t("write_err_title"), str(exc))
+
+    def _on_apps_dir_changed(self) -> None:
+        self._load_desktop_files()
+        if self.bg_autofix_cb.isChecked():
+            self._auto_fix_steam_silent()
+
+    def _on_bg_timer(self) -> None:
+        if not self.bg_autofix_cb.isChecked():
+            return
+        self._auto_fix_steam_silent()
+        self._fetch_open_windows(silent=True)
+
+    def _run_background_cycle_now(self) -> None:
+        self._load_desktop_files()
+        self._auto_fix_steam_silent()
+        self._fetch_open_windows(silent=True)
+
+    def _auto_fix_steam_silent(self) -> None:
+        try:
+            count = batch_fix_steam_desktop_files()
+        except OSError:
+            return
+        if count > 0:
+            refresh_kde_cache()
+            self._load_desktop_files()
+            if self.tray_icon.isVisible():
+                self.tray_icon.showMessage(
+                    "Wayland Icon Fixer",
+                    self._t("tray_msg_steam", count=count),
+                    QtWidgets.QSystemTrayIcon.MessageIcon.Information,
+                    4000,
+                )
 
     def _retranslate_ui(self) -> None:
         self.setWindowTitle(self._t("app_title"))
@@ -1020,6 +1309,15 @@ class MainWindow(QtWidgets.QMainWindow):
         self.search_edit.setPlaceholderText(self._t("search_ph"))
         self.games_only_cb.setText(self._t("games_only"))
         self.reload_btn.setText(self._t("reload"))
+        self.minimize_tray_cb.setText(self._t("opt_minimize_tray"))
+        self.bg_autofix_cb.setText(self._t("opt_bg_autofix"))
+        self.autostart_cb.setText(self._t("opt_autostart"))
+        if hasattr(self, "tray_icon"):
+            self.tray_icon.setToolTip(self._t("app_title"))
+            self.tray_show_act.setText(self._t("tray_show"))
+            self.tray_bg_act.setText(self._t("tray_bg_autofix"))
+            self.tray_run_act.setText(self._t("tray_run_now"))
+            self.tray_quit_act.setText(self._t("tray_quit"))
         self._update_apply_state()
 
     def _run_batch_steam_fix(self) -> None:
@@ -1072,15 +1370,18 @@ class MainWindow(QtWidgets.QMainWindow):
 
         self._apply_detected_window(caption, res_class, desktop_file)
 
-    def _fetch_open_windows(self) -> None:
+    def _fetch_open_windows(self, silent: bool = False) -> None:
         scripting = QtDBus.QDBusInterface(
             "org.kde.KWin", "/Scripting", "org.kde.kwin.Scripting", self.bus
         )
         if not scripting.isValid():
-            QtWidgets.QMessageBox.warning(
-                self, self._t("dbus_err_title"), self._t("dbus_script_err")
-            )
+            if not silent:
+                QtWidgets.QMessageBox.warning(
+                    self, self._t("dbus_err_title"), self._t("dbus_script_err")
+                )
             return
+
+        self._silent_scan_pending = silent
 
         script_name = f"wayland_icon_fixer_{uuid.uuid4().hex[:8]}"
         js_code = f"""
@@ -1105,7 +1406,8 @@ callDBus("{self.dbus_service_name}", "{DBUS_PATH}", "{DBUS_IFACE}", "receiveWind
         try:
             load_reply = scripting.call("loadScript", tmp_path, script_name)
             if load_reply.type() == QtDBus.QDBusMessage.MessageType.ErrorMessage:
-                QtWidgets.QMessageBox.warning(self, self._t("kwin_err_title"), load_reply.errorMessage())
+                if not silent:
+                    QtWidgets.QMessageBox.warning(self, self._t("kwin_err_title"), load_reply.errorMessage())
                 return
             script_id = load_reply.arguments()[0]
 
@@ -1125,6 +1427,11 @@ callDBus("{self.dbus_service_name}", "{DBUS_PATH}", "{DBUS_IFACE}", "receiveWind
                 pass
 
     def _on_windows_list_received(self, windows: list) -> None:
+        if self._silent_scan_pending:
+            self._silent_scan_pending = False
+            self._process_windows_in_background(windows)
+            return
+
         if not windows:
             QtWidgets.QMessageBox.information(self, self._t("windows_title"), self._t("windows_empty"))
             return
@@ -1164,6 +1471,55 @@ callDBus("{self.dbus_service_name}", "{DBUS_PATH}", "{DBUS_IFACE}", "receiveWind
                 w.get("resourceClass", ""),
                 w.get("desktopFileName", ""),
             )
+
+    def _process_windows_in_background(self, windows: list) -> None:
+        kwin_reconfigure_needed = False
+        desktop_updated = False
+
+        for w in windows:
+            df = str(w.get("desktopFileName", "") or "").strip()
+            if df:
+                continue
+
+            caption = str(w.get("caption", "") or "").strip()
+            res_class = str(w.get("resourceClass", "") or "").strip()
+            key = (caption, res_class)
+            if key in self._auto_fixed_windows:
+                continue
+
+            match = find_confident_game_match(self._desktop_entries, caption, res_class)
+            if not match:
+                continue
+
+            self._auto_fixed_windows.add(key)
+            if res_class:
+                try:
+                    update_startup_wm_class(match["path"], res_class)
+                    desktop_updated = True
+                except OSError:
+                    continue
+            elif caption:
+                try:
+                    add_or_update_kwin_rule(caption, match["stem"])
+                    kwin_reconfigure_needed = True
+                except OSError:
+                    continue
+
+            if self.tray_icon.isVisible():
+                self.tray_icon.showMessage(
+                    "Wayland Icon Fixer",
+                    self._t("tray_msg_window", caption=caption or res_class, stem=match["stem"]),
+                    QtWidgets.QSystemTrayIcon.MessageIcon.Information,
+                    4000,
+                )
+
+        if desktop_updated:
+            refresh_kde_cache()
+            self._load_desktop_files()
+        if kwin_reconfigure_needed:
+            kwin_iface = QtDBus.QDBusInterface("org.kde.KWin", "/KWin", "org.kde.KWin", self.bus)
+            if kwin_iface.isValid():
+                kwin_iface.call("reconfigure")
 
     def _apply_detected_window(self, caption: str, res_class: str, desktop_file: str) -> None:
         self.caption_edit.setText(caption)
@@ -1304,8 +1660,12 @@ callDBus("{self.dbus_service_name}", "{DBUS_PATH}", "{DBUS_IFACE}", "receiveWind
 def main() -> int:
     app = QtWidgets.QApplication(sys.argv)
     app.setApplicationName("Wayland Icon Fixer")
+    if QtWidgets.QSystemTrayIcon.isSystemTrayAvailable():
+        app.setQuitOnLastWindowClosed(False)
     win = MainWindow()
-    win.show()
+    start_in_tray = "--tray" in sys.argv or "--background" in sys.argv
+    if not (start_in_tray and QtWidgets.QSystemTrayIcon.isSystemTrayAvailable()):
+        win.show()
     return app.exec()
 
 
