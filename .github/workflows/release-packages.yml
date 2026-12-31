@@ -62,7 +62,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install RPM build tools
-        run: dnf install -y rpm-build rpmlint desktop-file-utils
+        run: dnf install -y rpm-build rpm-sign gnupg2 rpmlint desktop-file-utils
 
       - name: Build .rpm package
         run: |
@@ -75,6 +75,27 @@ jobs:
             --define "_builddir $PWD"
           cp ~/rpmbuild/RPMS/noarch/*.rpm dist/
 
+      - name: Sign .rpm package with GPG key (optional)
+        env:
+          RPM_GPG_PRIVATE_KEY: ${{ secrets.RPM_GPG_PRIVATE_KEY || secrets.GPG_PRIVATE_KEY }}
+          RPM_GPG_PASSPHRASE: ${{ secrets.RPM_GPG_PASSPHRASE || secrets.GPG_PASSPHRASE }}
+        run: |
+          if [ -z "${RPM_GPG_PRIVATE_KEY:-}" ]; then
+            echo "RPM_GPG_PRIVATE_KEY / GPG_PRIVATE_KEY not set; skipping RPM signing."
+            exit 0
+          fi
+          echo "$RPM_GPG_PRIVATE_KEY" | gpg --batch --import
+          KEY_ID="$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr:/ {print $10; exit}')"
+          cat > ~/.rpmmacros <<EOF
+          %_signature gpg
+          %_gpg_name $KEY_ID
+          %__gpg_sign_cmd %{__gpg} gpg --batch --no-verbose --no-armor --pinentry-mode loopback --passphrase "${RPM_GPG_PASSPHRASE:-}" -u "%{_gpg_name}" -sbo %{__signature_filename} %{__plaintext_filename}
+          EOF
+          rpmsign --addsign dist/*.rpm
+          gpg --armor --export "$KEY_ID" > dist/RPM-GPG-KEY-wayland-icon-fixer
+          rpm --import dist/RPM-GPG-KEY-wayland-icon-fixer
+          rpm -K dist/*.rpm
+
       - name: Inspect .rpm package
         run: |
           rpm -qip dist/*.rpm
@@ -85,7 +106,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: wayland-icon-fixer-rpm
-          path: dist/*.rpm
+          path: |
+            dist/*.rpm
+            dist/RPM-GPG-KEY-*
 
   build-arch:
     needs: resolve-version
