@@ -22,7 +22,6 @@ from pathlib import Path
 
 from PyQt6 import QtCore, QtDBus, QtGui, QtWidgets
 
-
 LOCAL_APPS_DIR = Path.home() / ".local" / "share" / "applications"
 KWIN_RULES_PATH = Path.home() / ".config" / "kwinrulesrc"
 AUTOSTART_FILE = Path.home() / ".config" / "autostart" / "wayland-icon-fixer.desktop"
