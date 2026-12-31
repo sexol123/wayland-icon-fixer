@@ -104,6 +104,9 @@ STRINGS = {
         "tray_bg_autofix": "Background Auto-fix",
         "tray_run_now": "Run Auto-fix Now",
         "tray_quit": "Quit",
+        "settings_btn": "Settings",
+        "settings_title": "Settings",
+        "opt_enable_tray": "Enable system tray icon",
         "opt_minimize_tray": "Minimize to tray on close",
         "opt_bg_autofix": "Background auto-fix (Steam & running games)",
         "opt_autostart": "Start in tray on login",
@@ -169,6 +172,9 @@ STRINGS = {
         "tray_bg_autofix": "Автовиправлення у фоні",
         "tray_run_now": "Запустити автовиправлення зараз",
         "tray_quit": "Вихід",
+        "settings_btn": "Налаштування",
+        "settings_title": "Налаштування",
+        "opt_enable_tray": "Показувати іконку в системному треї",
         "opt_minimize_tray": "Згортати в трей при закритті",
         "opt_bg_autofix": "Автовиправлення у фоні (Steam та запущені ігри)",
         "opt_autostart": "Запускати в треї при вході",
@@ -234,6 +240,9 @@ STRINGS = {
         "tray_bg_autofix": "Автоисправление в фоне",
         "tray_run_now": "Запустить автоисправление сейчас",
         "tray_quit": "Выход",
+        "settings_btn": "Настройки",
+        "settings_title": "Настройки",
+        "opt_enable_tray": "Показывать иконку в системном трее",
         "opt_minimize_tray": "Сворачивать в трей при закрытии",
         "opt_bg_autofix": "Автоисправление в фоне (Steam и запущенные игры)",
         "opt_autostart": "Запускать в трее при входе",
@@ -299,6 +308,9 @@ STRINGS = {
         "tray_bg_autofix": "Hintergrund-Auto-Fix",
         "tray_run_now": "Auto-Fix jetzt ausführen",
         "tray_quit": "Beenden",
+        "settings_btn": "Einstellungen",
+        "settings_title": "Einstellungen",
+        "opt_enable_tray": "Symbol im System-Tray anzeigen",
         "opt_minimize_tray": "Beim Schließen in den Tray minimieren",
         "opt_bg_autofix": "Hintergrund-Auto-Fix (Steam & laufende Spiele)",
         "opt_autostart": "Beim Anmelden im Tray starten",
@@ -364,6 +376,9 @@ STRINGS = {
         "tray_bg_autofix": "Correction auto en arrière-plan",
         "tray_run_now": "Exécuter la correction maintenant",
         "tray_quit": "Quitter",
+        "settings_btn": "Paramètres",
+        "settings_title": "Paramètres",
+        "opt_enable_tray": "Afficher l'icône dans la zone de notification",
         "opt_minimize_tray": "Réduire dans la zone de notification à la fermeture",
         "opt_bg_autofix": "Correction auto en arrière-plan (Steam et jeux)",
         "opt_autostart": "Démarrer dans le tray à la connexion",
@@ -429,6 +444,9 @@ STRINGS = {
         "tray_bg_autofix": "Autocorrección en segundo plano",
         "tray_run_now": "Ejecutar autocorrección ahora",
         "tray_quit": "Salir",
+        "settings_btn": "Ajustes",
+        "settings_title": "Ajustes",
+        "opt_enable_tray": "Mostrar icono en la bandeja del sistema",
         "opt_minimize_tray": "Minimizar a la bandeja al cerrar",
         "opt_bg_autofix": "Autocorrección en segundo plano (Steam y juegos)",
         "opt_autostart": "Iniciar en bandeja al iniciar sesión",
@@ -494,6 +512,9 @@ STRINGS = {
         "tray_bg_autofix": "Correção automática em segundo plano",
         "tray_run_now": "Executar correção agora",
         "tray_quit": "Sair",
+        "settings_btn": "Configurações",
+        "settings_title": "Configurações",
+        "opt_enable_tray": "Mostrar ícone na bandeja do sistema",
         "opt_minimize_tray": "Minimizar para a bandeja ao fechar",
         "opt_bg_autofix": "Correção automática em segundo plano (Steam e jogos)",
         "opt_autostart": "Iniciar na bandeja ao entrar",
@@ -559,6 +580,9 @@ STRINGS = {
         "tray_bg_autofix": "Automatyczna naprawa w tle",
         "tray_run_now": "Uruchom naprawę teraz",
         "tray_quit": "Zakończ",
+        "settings_btn": "Ustawienia",
+        "settings_title": "Ustawienia",
+        "opt_enable_tray": "Pokaż ikonę w zasobniku systemowym",
         "opt_minimize_tray": "Minimalizuj do zasobnika przy zamknięciu",
         "opt_bg_autofix": "Automatyczna naprawa w tle (Steam i uruchomione gry)",
         "opt_autostart": "Uruchamiaj w zasobniku po zalogowaniu",
@@ -624,6 +648,9 @@ STRINGS = {
         "tray_bg_autofix": "后台自动修复",
         "tray_run_now": "立即运行自动修复",
         "tray_quit": "退出",
+        "settings_btn": "设置",
+        "settings_title": "设置",
+        "opt_enable_tray": "在系统托盘中显示图标",
         "opt_minimize_tray": "关闭时最小化到托盘",
         "opt_bg_autofix": "后台自动修复 (Steam 与运行中的游戏)",
         "opt_autostart": "登录时在托盘中启动",
@@ -689,6 +716,9 @@ STRINGS = {
         "tray_bg_autofix": "バックグラウンド自動修正",
         "tray_run_now": "今すぐ自動修正を実行",
         "tray_quit": "終了",
+        "settings_btn": "設定",
+        "settings_title": "設定",
+        "opt_enable_tray": "システムトレイにアイコンを表示",
         "opt_minimize_tray": "閉じるボタンでトレイに最小化",
         "opt_bg_autofix": "バックグラウンド自動修正 (Steam と実行中のゲーム)",
         "opt_autostart": "ログイン時にトレイで起動",
@@ -999,12 +1029,16 @@ class WindowReceiver(QtCore.QObject):
 
 
 class MainWindow(QtWidgets.QMainWindow):
-    def __init__(self) -> None:
+    def __init__(self, start_in_tray: bool = False) -> None:
         super().__init__()
         self.settings = QtCore.QSettings("WaylandIconFixer", "WaylandIconFixer")
         saved_lang = str(self.settings.value("language", "") or "")
         self.lang = saved_lang if saved_lang in STRINGS else detect_default_language()
-        self.resize(780, 650)
+        self.resize(780, 620)
+
+        self.enable_tray = start_in_tray or self.settings.value("enable_tray", False, type=bool)
+        self.minimize_to_tray = self.settings.value("minimize_to_tray", False, type=bool)
+        self.bg_autofix = self.settings.value("bg_autofix", False, type=bool)
 
         self.bus = QtDBus.QDBusConnection.sessionBus()
         self.dbus_service_name = f"com.local.WaylandIconFixer.p{os.getpid()}"
@@ -1041,11 +1075,15 @@ class MainWindow(QtWidgets.QMainWindow):
         layout.setSpacing(12)
         layout.setContentsMargins(16, 16, 16, 16)
 
-        # Top bar: Language selector + Batch Steam fix
+        # Top bar: Batch Steam fix + Settings + Language selector
         top_bar = QtWidgets.QHBoxLayout()
         self.batch_steam_btn = QtWidgets.QPushButton()
         self.batch_steam_btn.clicked.connect(self._run_batch_steam_fix)
         top_bar.addWidget(self.batch_steam_btn)
+
+        self.settings_btn = QtWidgets.QPushButton()
+        self.settings_btn.clicked.connect(self._open_settings_dialog)
+        top_bar.addWidget(self.settings_btn)
         top_bar.addStretch(1)
 
         self.lang_label = QtWidgets.QLabel()
@@ -1134,28 +1172,6 @@ class MainWindow(QtWidgets.QMainWindow):
 
         layout.addWidget(self.step2_group, 1)
 
-        # Background & Tray options
-        opts_row = QtWidgets.QHBoxLayout()
-        self.minimize_tray_cb = QtWidgets.QCheckBox()
-        self.minimize_tray_cb.setChecked(self.settings.value("minimize_to_tray", True, type=bool))
-        self.minimize_tray_cb.toggled.connect(
-            lambda val: self.settings.setValue("minimize_to_tray", val)
-        )
-
-        self.bg_autofix_cb = QtWidgets.QCheckBox()
-        self.bg_autofix_cb.setChecked(self.settings.value("bg_autofix", True, type=bool))
-        self.bg_autofix_cb.toggled.connect(self._on_bg_autofix_toggled)
-
-        self.autostart_cb = QtWidgets.QCheckBox()
-        self.autostart_cb.setChecked(is_autostart_enabled())
-        self.autostart_cb.toggled.connect(self._on_autostart_toggled)
-
-        opts_row.addWidget(self.minimize_tray_cb)
-        opts_row.addWidget(self.bg_autofix_cb)
-        opts_row.addWidget(self.autostart_cb)
-        opts_row.addStretch(1)
-        layout.addLayout(opts_row)
-
         # Bottom action bar
         bottom_row = QtWidgets.QHBoxLayout()
         self.status_label = QtWidgets.QLabel("")
@@ -1185,8 +1201,8 @@ class MainWindow(QtWidgets.QMainWindow):
 
         self.tray_bg_act = self.tray_menu.addAction("")
         self.tray_bg_act.setCheckable(True)
-        self.tray_bg_act.setChecked(self.bg_autofix_cb.isChecked())
-        self.tray_bg_act.toggled.connect(self.bg_autofix_cb.setChecked)
+        self.tray_bg_act.setChecked(self.bg_autofix)
+        self.tray_bg_act.toggled.connect(self._set_bg_autofix)
 
         self.tray_run_act = self.tray_menu.addAction("")
         self.tray_run_act.triggered.connect(self._run_background_cycle_now)
@@ -1197,8 +1213,18 @@ class MainWindow(QtWidgets.QMainWindow):
 
         self.tray_icon.setContextMenu(self.tray_menu)
         self.tray_icon.activated.connect(self._on_tray_activated)
-        if QtWidgets.QSystemTrayIcon.isSystemTrayAvailable():
+        self._apply_tray_state()
+
+    def _apply_tray_state(self) -> None:
+        tray_available = QtWidgets.QSystemTrayIcon.isSystemTrayAvailable()
+        show_tray = self.enable_tray and tray_available
+        if show_tray:
             self.tray_icon.show()
+        else:
+            self.tray_icon.hide()
+        app = QtWidgets.QApplication.instance()
+        if app is not None:
+            app.setQuitOnLastWindowClosed(not (show_tray and self.minimize_to_tray))
 
     def _setup_background_watchers(self) -> None:
         self.fs_watcher = QtCore.QFileSystemWatcher(self)
@@ -1209,7 +1235,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.bg_timer = QtCore.QTimer(self)
         self.bg_timer.setInterval(10_000)
         self.bg_timer.timeout.connect(self._on_bg_timer)
-        if self.bg_autofix_cb.isChecked():
+        if self.bg_autofix:
             self.bg_timer.start()
 
     def _on_tray_activated(self, reason: QtWidgets.QSystemTrayIcon.ActivationReason) -> None:
@@ -1235,7 +1261,8 @@ class MainWindow(QtWidgets.QMainWindow):
     def closeEvent(self, event: QtGui.QCloseEvent) -> None:
         if (
             not self._force_quit
-            and self.minimize_tray_cb.isChecked()
+            and self.enable_tray
+            and self.minimize_to_tray
             and self.tray_icon.isVisible()
         ):
             event.ignore()
@@ -1243,7 +1270,8 @@ class MainWindow(QtWidgets.QMainWindow):
             return
         super().closeEvent(event)
 
-    def _on_bg_autofix_toggled(self, enabled: bool) -> None:
+    def _set_bg_autofix(self, enabled: bool) -> None:
+        self.bg_autofix = enabled
         self.settings.setValue("bg_autofix", enabled)
         if hasattr(self, "tray_bg_act") and self.tray_bg_act.isChecked() != enabled:
             self.tray_bg_act.setChecked(enabled)
@@ -1252,19 +1280,62 @@ class MainWindow(QtWidgets.QMainWindow):
         else:
             self.bg_timer.stop()
 
-    def _on_autostart_toggled(self, enabled: bool) -> None:
+    def _open_settings_dialog(self) -> None:
+        dialog = QtWidgets.QDialog(self)
+        dialog.setWindowTitle(self._t("settings_title"))
+        dialog.setMinimumWidth(420)
+        vbox = QtWidgets.QVBoxLayout(dialog)
+        vbox.setSpacing(10)
+
+        enable_tray_cb = QtWidgets.QCheckBox(self._t("opt_enable_tray"))
+        enable_tray_cb.setChecked(self.enable_tray)
+
+        minimize_cb = QtWidgets.QCheckBox(self._t("opt_minimize_tray"))
+        minimize_cb.setChecked(self.minimize_to_tray)
+        minimize_cb.setEnabled(enable_tray_cb.isChecked())
+        enable_tray_cb.toggled.connect(minimize_cb.setEnabled)
+
+        bg_cb = QtWidgets.QCheckBox(self._t("opt_bg_autofix"))
+        bg_cb.setChecked(self.bg_autofix)
+
+        autostart_cb = QtWidgets.QCheckBox(self._t("opt_autostart"))
+        autostart_cb.setChecked(is_autostart_enabled())
+
+        vbox.addWidget(enable_tray_cb)
+        vbox.addWidget(minimize_cb)
+        vbox.addWidget(bg_cb)
+        vbox.addWidget(autostart_cb)
+
+        btns = QtWidgets.QDialogButtonBox(
+            QtWidgets.QDialogButtonBox.StandardButton.Ok
+            | QtWidgets.QDialogButtonBox.StandardButton.Cancel
+        )
+        btns.accepted.connect(dialog.accept)
+        btns.rejected.connect(dialog.reject)
+        vbox.addWidget(btns)
+
+        if dialog.exec() != QtWidgets.QDialog.DialogCode.Accepted:
+            return
+
+        self.enable_tray = enable_tray_cb.isChecked()
+        self.minimize_to_tray = minimize_cb.isChecked()
+        self.settings.setValue("enable_tray", self.enable_tray)
+        self.settings.setValue("minimize_to_tray", self.minimize_to_tray)
+        self._apply_tray_state()
+        self._set_bg_autofix(bg_cb.isChecked())
+
         try:
-            set_autostart_enabled(enabled)
+            set_autostart_enabled(autostart_cb.isChecked())
         except OSError as exc:
             QtWidgets.QMessageBox.critical(self, self._t("write_err_title"), str(exc))
 
     def _on_apps_dir_changed(self) -> None:
         self._load_desktop_files()
-        if self.bg_autofix_cb.isChecked():
+        if self.bg_autofix:
             self._auto_fix_steam_silent()
 
     def _on_bg_timer(self) -> None:
-        if not self.bg_autofix_cb.isChecked():
+        if not self.bg_autofix:
             return
         self._auto_fix_steam_silent()
         self._fetch_open_windows(silent=True)
@@ -1294,6 +1365,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.setWindowTitle(self._t("app_title"))
         self.lang_label.setText(self._t("lang_label"))
         self.batch_steam_btn.setText(self._t("batch_steam"))
+        self.settings_btn.setText(self._t("settings_btn"))
         self.step1_group.setTitle(self._t("step1_title"))
         self.pick_btn.setText(self._t("pick_click"))
         self.list_wins_btn.setText(self._t("pick_list"))
@@ -1309,9 +1381,6 @@ class MainWindow(QtWidgets.QMainWindow):
         self.search_edit.setPlaceholderText(self._t("search_ph"))
         self.games_only_cb.setText(self._t("games_only"))
         self.reload_btn.setText(self._t("reload"))
-        self.minimize_tray_cb.setText(self._t("opt_minimize_tray"))
-        self.bg_autofix_cb.setText(self._t("opt_bg_autofix"))
-        self.autostart_cb.setText(self._t("opt_autostart"))
         if hasattr(self, "tray_icon"):
             self.tray_icon.setToolTip(self._t("app_title"))
             self.tray_show_act.setText(self._t("tray_show"))
@@ -1660,10 +1729,8 @@ callDBus("{self.dbus_service_name}", "{DBUS_PATH}", "{DBUS_IFACE}", "receiveWind
 def main() -> int:
     app = QtWidgets.QApplication(sys.argv)
     app.setApplicationName("Wayland Icon Fixer")
-    if QtWidgets.QSystemTrayIcon.isSystemTrayAvailable():
-        app.setQuitOnLastWindowClosed(False)
-    win = MainWindow()
     start_in_tray = "--tray" in sys.argv or "--background" in sys.argv
+    win = MainWindow(start_in_tray=start_in_tray)
     if not (start_in_tray and QtWidgets.QSystemTrayIcon.isSystemTrayAvailable()):
         win.show()
     return app.exec()
